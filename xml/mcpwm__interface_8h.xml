@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mcpwm_interface.h" line="134" column="11" bodyfile="src/mcpwm_interface.c" bodystart="110" bodyend="201" declfile="include/mcpwm_interface.h" declline="134" declcolumn="11"/>
+        <location file="include/mcpwm_interface.h" line="134" column="11" bodyfile="src/mcpwm_interface.c" bodystart="110" bodyend="197" declfile="include/mcpwm_interface.h" declline="134" declcolumn="11"/>
       </memberdef>
       </sectiondef>
     <briefdescription>

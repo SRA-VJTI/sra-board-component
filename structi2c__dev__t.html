@@ -75,52 +75,174 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4b469f10acfaf5675d77fbe218c2ebe2"><td class="memItemLeft" align="right" valign="top">i2c_port_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a4b469f10acfaf5675d77fbe218c2ebe2">port</a></td></tr>
-<tr class="memdesc:a4b469f10acfaf5675d77fbe218c2ebe2"><td class="mdescLeft">&#160;</td><td class="mdescRight">I2C port number.  <a href="structi2c__dev__t.html#a4b469f10acfaf5675d77fbe218c2ebe2">More...</a><br /></td></tr>
+<tr class="memdesc:a4b469f10acfaf5675d77fbe218c2ebe2"><td class="mdescLeft">&#160;</td><td class="mdescRight">I2C port number (e.g., I2C_NUM_0)  <a href="structi2c__dev__t.html#a4b469f10acfaf5675d77fbe218c2ebe2">More...</a><br /></td></tr>
 <tr class="separator:a4b469f10acfaf5675d77fbe218c2ebe2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab070791328671f783f9d6d45af3c4c24"><td class="memItemLeft" align="right" valign="top">i2c_config_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#ab070791328671f783f9d6d45af3c4c24">cfg</a></td></tr>
-<tr class="memdesc:ab070791328671f783f9d6d45af3c4c24"><td class="mdescLeft">&#160;</td><td class="mdescRight">I2C driver configuration.  <a href="structi2c__dev__t.html#ab070791328671f783f9d6d45af3c4c24">More...</a><br /></td></tr>
-<tr class="separator:ab070791328671f783f9d6d45af3c4c24"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a84ad7180602cb8e36b38c29e5b1c86c6"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a84ad7180602cb8e36b38c29e5b1c86c6">addr</a></td></tr>
-<tr class="memdesc:a84ad7180602cb8e36b38c29e5b1c86c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unshifted address.  <a href="structi2c__dev__t.html#a84ad7180602cb8e36b38c29e5b1c86c6">More...</a><br /></td></tr>
-<tr class="separator:a84ad7180602cb8e36b38c29e5b1c86c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af44d3dbfa7d290bf0367e16849e3f2b0"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#af44d3dbfa7d290bf0367e16849e3f2b0">addr</a></td></tr>
+<tr class="memdesc:af44d3dbfa7d290bf0367e16849e3f2b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device I2C address (e.g., 0x48 for 7-bit)  <a href="structi2c__dev__t.html#af44d3dbfa7d290bf0367e16849e3f2b0">More...</a><br /></td></tr>
+<tr class="separator:af44d3dbfa7d290bf0367e16849e3f2b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8385e4af92ae0956c03ed0a325a743f2"><td class="memItemLeft" align="right" valign="top">i2c_addr_bit_len_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a8385e4af92ae0956c03ed0a325a743f2">addr_bit_len</a></td></tr>
+<tr class="memdesc:a8385e4af92ae0956c03ed0a325a743f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address format: I2C_ADDR_BIT_LEN_7 (default) or I2C_ADDR_BIT_LEN_10.  <a href="structi2c__dev__t.html#a8385e4af92ae0956c03ed0a325a743f2">More...</a><br /></td></tr>
+<tr class="separator:a8385e4af92ae0956c03ed0a325a743f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb073a307ab7fb8817fb967107a958cd"><td class="memItemLeft" align="right" valign="top">SemaphoreHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#afb073a307ab7fb8817fb967107a958cd">mutex</a></td></tr>
-<tr class="memdesc:afb073a307ab7fb8817fb967107a958cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device mutex.  <a href="structi2c__dev__t.html#afb073a307ab7fb8817fb967107a958cd">More...</a><br /></td></tr>
+<tr class="memdesc:afb073a307ab7fb8817fb967107a958cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device mutex - Created by <a class="el" href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d" title="Create mutex for device descriptor and register device.">i2c_dev_create_mutex()</a>  <a href="structi2c__dev__t.html#afb073a307ab7fb8817fb967107a958cd">More...</a><br /></td></tr>
 <tr class="separator:afb073a307ab7fb8817fb967107a958cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79dc70c8a89c02ed43c70fc53c5a686a"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a79dc70c8a89c02ed43c70fc53c5a686a">dev_handle</a></td></tr>
+<tr class="memdesc:a79dc70c8a89c02ed43c70fc53c5a686a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device handle - Modern driver only, created lazily (when actual I2C operation is performed)  <a href="structi2c__dev__t.html#a79dc70c8a89c02ed43c70fc53c5a686a">More...</a><br /></td></tr>
+<tr class="separator:a79dc70c8a89c02ed43c70fc53c5a686a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09cc36373d3126a446a5d3e747d78402"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a09cc36373d3126a446a5d3e747d78402">sda_pin</a></td></tr>
+<tr class="memdesc:a09cc36373d3126a446a5d3e747d78402"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual SDA pin used - Populated after port setup.  <a href="structi2c__dev__t.html#a09cc36373d3126a446a5d3e747d78402">More...</a><br /></td></tr>
+<tr class="separator:a09cc36373d3126a446a5d3e747d78402"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4ee2037507aa7c162b87cbc166ed108"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#ad4ee2037507aa7c162b87cbc166ed108">scl_pin</a></td></tr>
+<tr class="memdesc:ad4ee2037507aa7c162b87cbc166ed108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual SCL pin used - Populated after port setup.  <a href="structi2c__dev__t.html#ad4ee2037507aa7c162b87cbc166ed108">More...</a><br /></td></tr>
+<tr class="separator:ad4ee2037507aa7c162b87cbc166ed108"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad177c30687f89873cc6a6437f08f7fe0"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#ad177c30687f89873cc6a6437f08f7fe0">timeout_ticks</a></td></tr>
+<tr class="memdesc:ad177c30687f89873cc6a6437f08f7fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock stretching timeout - Legacy driver only.  <a href="structi2c__dev__t.html#ad177c30687f89873cc6a6437f08f7fe0">More...</a><br /></td></tr>
 <tr class="separator:ad177c30687f89873cc6a6437f08f7fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c7ef6c5461848bfee38352967f70d9f"><td class="memItemLeft" >struct {</td></tr>
+<tr class="memitem:a91f0960db719f9b562ca3692d040fe5c"><td class="memItemLeft" >&#160;&#160;&#160;gpio_num_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a0acdaf59ec405e2f34129b4e62e7dc9b">sda_io_num</a></td></tr>
+<tr class="memdesc:a91f0960db719f9b562ca3692d040fe5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desired SDA pin (-1 = use Kconfig default)  <a href="structi2c__dev__t_1_1_0d0.html#a91f0960db719f9b562ca3692d040fe5c">More...</a><br /></td></tr>
+<tr class="separator:a91f0960db719f9b562ca3692d040fe5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa745db431780ef1d6a81667bcd6a302c"><td class="memItemLeft" >&#160;&#160;&#160;gpio_num_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a621e22077a1d8083a289e1f2b510c383">scl_io_num</a></td></tr>
+<tr class="memdesc:aa745db431780ef1d6a81667bcd6a302c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desired SCL pin (-1 = use Kconfig default)  <a href="structi2c__dev__t_1_1_0d0.html#aa745db431780ef1d6a81667bcd6a302c">More...</a><br /></td></tr>
+<tr class="separator:aa745db431780ef1d6a81667bcd6a302c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17650730f8293132405ae3fdfddc87bd"><td class="memItemLeft" >&#160;&#160;&#160;uint8_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a58e9a82ddbe9112439a4631333dd72ea">sda_pullup_en</a></td></tr>
+<tr class="memdesc:a17650730f8293132405ae3fdfddc87bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable internal SDA pullup (optional)  <a href="structi2c__dev__t_1_1_0d0.html#a17650730f8293132405ae3fdfddc87bd">More...</a><br /></td></tr>
+<tr class="separator:a17650730f8293132405ae3fdfddc87bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7acbfdde098067adc0dba5a440ddca77"><td class="memItemLeft" >&#160;&#160;&#160;uint8_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a153b1e77610012ea9f7ece0e75981a39">scl_pullup_en</a></td></tr>
+<tr class="memdesc:a7acbfdde098067adc0dba5a440ddca77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable internal SCL pullup (optional)  <a href="structi2c__dev__t_1_1_0d0.html#a7acbfdde098067adc0dba5a440ddca77">More...</a><br /></td></tr>
+<tr class="separator:a7acbfdde098067adc0dba5a440ddca77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebb143842c65610b839e8e0ad4f251ed"><td class="memItemLeft" >&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a4833a59da99ccf0e192f9359143e4e1c">clk_flags</a></td></tr>
+<tr class="memdesc:aebb143842c65610b839e8e0ad4f251ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bitwise of <code>I2C_SCLK_SRC_FLAG_**FOR_DFS**</code> for clk source choice.  <a href="structi2c__dev__t_1_1_0d0.html#aebb143842c65610b839e8e0ad4f251ed">More...</a><br /></td></tr>
+<tr class="separator:aebb143842c65610b839e8e0ad4f251ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5b8a90f117c08aac4ad31899ac2925f"><td class="memItemLeft" >&#160;&#160;&#160;struct {</td></tr>
+<tr class="memitem:ad00c4fb1c3eb38d6ba76f0fb8ea7e504"><td class="memItemLeft" >&#160;&#160;&#160;&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#a24ca69a26a222c62e1310bce0bab58a1">clk_speed</a></td></tr>
+<tr class="memdesc:ad00c4fb1c3eb38d6ba76f0fb8ea7e504"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock speed in Hz.  <a href="structi2c__dev__t_1_1_0d0_1_1_0d1.html#ad00c4fb1c3eb38d6ba76f0fb8ea7e504">More...</a><br /></td></tr>
+<tr class="separator:ad00c4fb1c3eb38d6ba76f0fb8ea7e504"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5b8a90f117c08aac4ad31899ac2925f"><td class="memItemLeft" valign="top">&#160;&#160;&#160;}&#160;&#160;&#160;<a class="el" href="structi2c__dev__t.html#af6c5b74202d9d3e1d89a9b695fd63c9e">master</a></td></tr>
+<tr class="memdesc:ae5b8a90f117c08aac4ad31899ac2925f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Master-specific config (mimics old i2c_config_t.master)  <a href="structi2c__dev__t_1_1_0d0.html#ae5b8a90f117c08aac4ad31899ac2925f">More...</a><br /></td></tr>
+<tr class="separator:ae5b8a90f117c08aac4ad31899ac2925f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c7ef6c5461848bfee38352967f70d9f"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structi2c__dev__t.html#a5c7ef6c5461848bfee38352967f70d9f">cfg</a></td></tr>
+<tr class="memdesc:a5c7ef6c5461848bfee38352967f70d9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration set by device drivers (i2c_config_t compatible layout)  <a href="structi2c__dev__t.html#a5c7ef6c5461848bfee38352967f70d9f">More...</a><br /></td></tr>
+<tr class="separator:a5c7ef6c5461848bfee38352967f70d9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p >I2C device descriptor </p>
+<div class="textblock"><p >I2C device descriptor</p>
+<p >This structure supports both legacy ESP-IDF I2C driver and modern i2c_master driver.</p>
+<dl class="section note"><dt>Note</dt><dd>INITIALIZATION CHECKLIST - Set these fields before calling <a class="el" href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d" title="Create mutex for device descriptor and register device.">i2c_dev_create_mutex()</a>:</dd></dl>
+<p>┌─── REQUIRED (Set by user) ───────────────────────────────────────────┐ │ - dev-&gt;port - I2C port number (e.g., I2C_NUM_0) │ │ - dev-&gt;addr - Device I2C address (e.g., 0x48) │ │ - dev-&gt;cfg.sda_io_num - SDA pin (-1 = use Kconfig default) │ │ - dev-&gt;cfg.scl_io_num - SCL pin (-1 = use Kconfig default) │ │ - dev-&gt;cfg.master.clk_speed - Clock speed in Hz (e.g., 400000) │ └──────────────────────────────────────────────────────────────────────┘</p>
+<p >┌─── OPTIONAL (Set by user if needed) ─────────────────────────────────┐ │ - dev-&gt;addr_bit_len - Address format (defaults to 7-bit) - NEW │ │ - dev-&gt;cfg.sda_pullup_en - Enable internal SDA pullup │ │ - dev-&gt;cfg.scl_pullup_en - Enable internal SCL pullup │ │ - dev-&gt;timeout_ticks - Legacy driver timeout (legacy only) │ └──────────────────────────────────────────────────────────────────────┘</p>
+<p >┌─── AUTO-POPULATED (library fills these) ─────────────────────────────┐ │ - dev-&gt;mutex - Device mutex handle │ │ - dev-&gt;dev_handle - I2C device handle (modern driver) - NEW │ │ - dev-&gt;sda_pin - Actual SDA pin used by bus │ │ - dev-&gt;scl_pin - Actual SCL pin used by bus │ └──────────────────────────────────────────────────────────────────────┘</p>
+<dl class="section note"><dt>Note</dt><dd>BACKWARD COMPATIBILITY DESIGN: The custom 'cfg' structure mimics ESP-IDF's deprecated i2c_config_t layout to maintain zero-change compatibility with existing device drivers. ESP-IDF ≥5.2 deprecated i2c_config_t and split it into separate bus/device configs, but this library preserves the familiar field paths like: dev-&gt;cfg.sda_io_num, dev-&gt;cfg.scl_io_num, dev-&gt;cfg.master.clk_speed </dd></dl>
 </div><h2 class="groupheader">Member Data Documentation</h2>
-<a id="a84ad7180602cb8e36b38c29e5b1c86c6" name="a84ad7180602cb8e36b38c29e5b1c86c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84ad7180602cb8e36b38c29e5b1c86c6">&#9670;&nbsp;</a></span>addr</h2>
+<a id="af44d3dbfa7d290bf0367e16849e3f2b0" name="af44d3dbfa7d290bf0367e16849e3f2b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af44d3dbfa7d290bf0367e16849e3f2b0">&#9670;&nbsp;</a></span>addr</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t i2c_dev_t::addr</td>
+          <td class="memname">uint16_t i2c_dev_t::addr</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Unshifted address. </p>
+<p>Device I2C address (e.g., 0x48 for 7-bit) </p>
 
 </div>
 </div>
-<a id="ab070791328671f783f9d6d45af3c4c24" name="ab070791328671f783f9d6d45af3c4c24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab070791328671f783f9d6d45af3c4c24">&#9670;&nbsp;</a></span>cfg</h2>
+<a id="a8385e4af92ae0956c03ed0a325a743f2" name="a8385e4af92ae0956c03ed0a325a743f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8385e4af92ae0956c03ed0a325a743f2">&#9670;&nbsp;</a></span>addr_bit_len</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">i2c_config_t i2c_dev_t::cfg</td>
+          <td class="memname">i2c_addr_bit_len_t i2c_dev_t::addr_bit_len</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>I2C driver configuration. </p>
+<p>Address format: I2C_ADDR_BIT_LEN_7 (default) or I2C_ADDR_BIT_LEN_10. </p>
+
+</div>
+</div>
+<a id="a5c7ef6c5461848bfee38352967f70d9f" name="a5c7ef6c5461848bfee38352967f70d9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c7ef6c5461848bfee38352967f70d9f">&#9670;&nbsp;</a></span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  i2c_dev_t::cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configuration set by device drivers (i2c_config_t compatible layout) </p>
+
+</div>
+</div>
+<a id="a4833a59da99ccf0e192f9359143e4e1c" name="a4833a59da99ccf0e192f9359143e4e1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4833a59da99ccf0e192f9359143e4e1c">&#9670;&nbsp;</a></span>clk_flags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t i2c_dev_t::clk_flags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bitwise of <code>I2C_SCLK_SRC_FLAG_**FOR_DFS**</code> for clk source choice. </p>
+
+</div>
+</div>
+<a id="a24ca69a26a222c62e1310bce0bab58a1" name="a24ca69a26a222c62e1310bce0bab58a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24ca69a26a222c62e1310bce0bab58a1">&#9670;&nbsp;</a></span>clk_speed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t i2c_dev_t::clk_speed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clock speed in Hz. </p>
+
+</div>
+</div>
+<a id="a79dc70c8a89c02ed43c70fc53c5a686a" name="a79dc70c8a89c02ed43c70fc53c5a686a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79dc70c8a89c02ed43c70fc53c5a686a">&#9670;&nbsp;</a></span>dev_handle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* i2c_dev_t::dev_handle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Device handle - Modern driver only, created lazily (when actual I2C operation is performed) </p>
+
+</div>
+</div>
+<a id="af6c5b74202d9d3e1d89a9b695fd63c9e" name="af6c5b74202d9d3e1d89a9b695fd63c9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c5b74202d9d3e1d89a9b695fd63c9e">&#9670;&nbsp;</a></span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  i2c_dev_t::master</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Master-specific config (mimics old i2c_config_t.master) </p>
 
 </div>
 </div>
@@ -136,7 +258,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Device mutex. </p>
+<p>Device mutex - Created by <a class="el" href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d" title="Create mutex for device descriptor and register device.">i2c_dev_create_mutex()</a> </p>
 
 </div>
 </div>
@@ -152,7 +274,103 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>I2C port number. </p>
+<p>I2C port number (e.g., I2C_NUM_0) </p>
+
+</div>
+</div>
+<a id="a621e22077a1d8083a289e1f2b510c383" name="a621e22077a1d8083a289e1f2b510c383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a621e22077a1d8083a289e1f2b510c383">&#9670;&nbsp;</a></span>scl_io_num</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gpio_num_t i2c_dev_t::scl_io_num</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Desired SCL pin (-1 = use Kconfig default) </p>
+
+</div>
+</div>
+<a id="ad4ee2037507aa7c162b87cbc166ed108" name="ad4ee2037507aa7c162b87cbc166ed108"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4ee2037507aa7c162b87cbc166ed108">&#9670;&nbsp;</a></span>scl_pin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int i2c_dev_t::scl_pin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actual SCL pin used - Populated after port setup. </p>
+
+</div>
+</div>
+<a id="a153b1e77610012ea9f7ece0e75981a39" name="a153b1e77610012ea9f7ece0e75981a39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a153b1e77610012ea9f7ece0e75981a39">&#9670;&nbsp;</a></span>scl_pullup_en</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t i2c_dev_t::scl_pullup_en</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable internal SCL pullup (optional) </p>
+
+</div>
+</div>
+<a id="a0acdaf59ec405e2f34129b4e62e7dc9b" name="a0acdaf59ec405e2f34129b4e62e7dc9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0acdaf59ec405e2f34129b4e62e7dc9b">&#9670;&nbsp;</a></span>sda_io_num</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gpio_num_t i2c_dev_t::sda_io_num</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Desired SDA pin (-1 = use Kconfig default) </p>
+
+</div>
+</div>
+<a id="a09cc36373d3126a446a5d3e747d78402" name="a09cc36373d3126a446a5d3e747d78402"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09cc36373d3126a446a5d3e747d78402">&#9670;&nbsp;</a></span>sda_pin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int i2c_dev_t::sda_pin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actual SDA pin used - Populated after port setup. </p>
+
+</div>
+</div>
+<a id="a58e9a82ddbe9112439a4631333dd72ea" name="a58e9a82ddbe9112439a4631333dd72ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58e9a82ddbe9112439a4631333dd72ea">&#9670;&nbsp;</a></span>sda_pullup_en</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t i2c_dev_t::sda_pullup_en</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable internal SDA pullup (optional) </p>
 
 </div>
 </div>
@@ -167,7 +385,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p >Hardware I2C bus timeout. On ESP-IDF, this is passed to i2c_set_timeout() in target-specific register units, not APB ticks. On ESP32-S3, values 1-31 select 2^value I2C_SCLK cycles. On ESP8266, this is in CPU ticks. Zero uses I2CDEV_MAX_STRETCH_TIME. </p>
+
+<p>Clock stretching timeout - Legacy driver only. </p>
 
 </div>
 </div>

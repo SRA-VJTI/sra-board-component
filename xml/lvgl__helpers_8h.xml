@@ -4,18 +4,18 @@
     <compoundname>lvgl_helpers.h</compoundname>
     <includes local="no">stdbool.h</includes>
     <includes refid="i2cdev_8h" local="yes">i2cdev.h</includes>
-    <includes local="yes">driver/i2c.h</includes>
+    <includes local="yes">driver/i2c_master.h</includes>
     <includes local="yes">assert.h</includes>
     <includes local="yes">lvgl.h</includes>
     <includes refid="pin__defs_8h" local="yes">pin_defs.h</includes>
     <includedby refid="lvgl__helpers_8c" local="yes">src/lvgl_helpers.c</includedby>
     <incdepgraph>
-      <node id="8">
+      <node id="5">
         <label>esp_idf_lib_helpers.h</label>
         <link refid="esp__idf__lib__helpers_8h"/>
-        <childnode refid="5" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
       </node>
       <node id="3">
@@ -27,11 +27,15 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
         <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -41,41 +45,44 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>pin_defs.h</label>
         <link refid="pin__defs_8h"/>
       </node>
-      <node id="11">
+      <node id="12">
         <label>assert.h</label>
       </node>
-      <node id="4">
-        <label>driver/i2c.h</label>
-      </node>
-      <node id="7">
-        <label>esp_err.h</label>
-      </node>
       <node id="9">
-        <label>esp_idf_version.h</label>
-      </node>
-      <node id="5">
-        <label>freertos/FreeRTOS.h</label>
-      </node>
-      <node id="6">
-        <label>freertos/semphr.h</label>
-      </node>
-      <node id="12">
-        <label>lvgl.h</label>
+        <label>driver/gpio.h</label>
       </node>
       <node id="10">
+        <label>driver/i2c_master.h</label>
+      </node>
+      <node id="4">
+        <label>esp_err.h</label>
+      </node>
+      <node id="7">
+        <label>esp_idf_version.h</label>
+      </node>
+      <node id="6">
+        <label>freertos/FreeRTOS.h</label>
+      </node>
+      <node id="8">
+        <label>freertos/semphr.h</label>
+      </node>
+      <node id="13">
+        <label>lvgl.h</label>
+      </node>
+      <node id="11">
         <label>soc/i2c_reg.h</label>
       </node>
       <node id="2">
@@ -518,7 +525,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/lvgl_helpers.h" line="110" column="6" bodyfile="src/lvgl_helpers.c" bodystart="148" bodyend="162" declfile="include/lvgl_helpers.h" declline="110" declcolumn="6"/>
+        <location file="include/lvgl_helpers.h" line="110" column="6" bodyfile="src/lvgl_helpers.c" bodystart="148" bodyend="161" declfile="include/lvgl_helpers.h" declline="110" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="lvgl__helpers_8h_1a8c501b9eb4c6efb3f7d387a8d5390058" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -785,7 +792,7 @@
 <codeline lineno="31"><highlight class="comment"><sp/>*********************/</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="i2cdev_8h" kindref="compound">i2cdev.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/i2c.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/i2c_master.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;assert.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;lvgl.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="pin__defs_8h" kindref="compound">pin_defs.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>

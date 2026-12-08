@@ -4,57 +4,81 @@
     <compoundname>i2cdev</compoundname>
     <title>i2cdev</title>
     <innerclass refid="structi2c__dev__t" prot="public">i2c_dev_t</innerclass>
-      <sectiondef kind="var">
-      <memberdef kind="variable" id="group__i2cdev_1gafc659d089f5608a17e8650e59a7e26fc" prot="public" static="no" mutable="no">
-        <type>SemaphoreHandle_t</type>
-        <definition>SemaphoreHandle_t mutex</definition>
-        <argsstring></argsstring>
-        <name>mutex</name>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="group__i2cdev_1ga4ce8352d119fb1c8a4f6e61d7a1f94ad" prot="public" static="no" strong="no">
+        <type></type>
+        <name>i2c_dev_type_t</name>
+        <enumvalue id="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada6d72ed6999ed0666c9119118f4febce2" prot="public">
+          <name>I2C_DEV_WRITE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Write operation for probe </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada4fb6aad7884796673e5769379da58a63" prot="public">
+          <name>I2C_DEV_READ</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Read operation for probe </para>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
+<para>I2C transaction type for legacy probe. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="62" column="26" declfile="include/i2cdev.h" declline="62" declcolumn="26"/>
+        <location file="include/i2cdev.h" line="120" column="1" bodyfile="include/i2cdev.h" bodystart="121" bodyend="124"/>
       </memberdef>
       </sectiondef>
       <sectiondef kind="func">
-      <memberdef kind="function" id="group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
         <definition>esp_err_t i2cdev_init</definition>
-        <argsstring>()</argsstring>
+        <argsstring>(void)</argsstring>
         <name>i2cdev_init</name>
+        <param>
+          <type>void</type>
+        </param>
         <briefdescription>
-<para>Init library. </para>
+<para>Initialize I2C subsystem (port mutexes and internal states) </para>
         </briefdescription>
         <detaileddescription>
-<para>The function must be called before any other functions of this library.</para>
-<para><simplesect kind="return"><para>ESP_OK on success </para>
+<para><simplesect kind="note"><para>This should be called once at the beginning of your application before any I2C devices are initialized.</para>
+</simplesect>
+<simplesect kind="return"><para>ESP_OK on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="89" column="11" bodyfile="src/i2cdev.c" bodystart="74" bodyend="95" declfile="include/i2cdev.h" declline="89" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="202" column="11" bodyfile="src/i2cdev.c" bodystart="91" bodyend="126" declfile="include/i2cdev.h" declline="202" declcolumn="11"/>
       </memberdef>
-      <memberdef kind="function" id="group__i2cdev_1ga320d9f51aab144397f75448801aa85e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
         <definition>esp_err_t i2cdev_done</definition>
-        <argsstring>()</argsstring>
+        <argsstring>(void)</argsstring>
         <name>i2cdev_done</name>
+        <param>
+          <type>void</type>
+        </param>
         <briefdescription>
-<para>Finish work with library. </para>
+<para>Release I2C subsystem (deletes all devices, buses, and mutexes) </para>
         </briefdescription>
         <detaileddescription>
-<para>Uninstall i2c drivers.</para>
-<para><simplesect kind="return"><para>ESP_OK on success </para>
+<para><simplesect kind="note"><para>Call this when no more I2C operations will be performed to clean up resources.</para>
+</simplesect>
+<simplesect kind="return"><para>ESP_OK on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="98" column="11" bodyfile="src/i2cdev.c" bodystart="97" bodyend="116" declfile="include/i2cdev.h" declline="98" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="212" column="11" bodyfile="src/i2cdev.c" bodystart="893" bodyend="957" declfile="include/i2cdev.h" declline="212" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1ga1c3a8d47ff8f1c985d6e1d98d668eb3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -66,26 +90,27 @@
           <declname>dev</declname>
         </param>
         <briefdescription>
-<para>Create mutex for device descriptor. </para>
+<para>Create mutex for device descriptor and register device. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.</para>
-<para><parameterlist kind="param"><parameteritem>
+<para><simplesect kind="note"><para>IMPORTANT: Before calling this function, you must properly initialize the <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> structure with device address, port, and pin settings. For ESP-IDF legacy driver, set pins in dev-&gt;cfg.sda_io_num and dev-&gt;cfg.scl_io_num. For newer ESP-IDF version, either method is compatible. See the structure documentation for details.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="108" column="11" bodyfile="src/i2cdev.c" bodystart="118" bodyend="134" declfile="include/i2cdev.h" declline="108" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="225" column="11" bodyfile="src/i2cdev.c" bodystart="128" bodyend="184" declfile="include/i2cdev.h" declline="225" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1ga1e9101fef8e50349d63157e0e01ced0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -97,26 +122,27 @@
           <declname>dev</declname>
         </param>
         <briefdescription>
-<para>Delete mutex for device descriptor. </para>
+<para>Delete mutex for device descriptor and perform device cleanup. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.</para>
-<para><parameterlist kind="param"><parameteritem>
+<para><simplesect kind="note"><para>This function performs cleanup tasks including removing the device from the I2C bus, deregistering it, and deleting its mutex.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="118" column="11" bodyfile="src/i2cdev.c" bodystart="136" bodyend="146" declfile="include/i2cdev.h" declline="118" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="236" column="11" bodyfile="src/i2cdev.c" bodystart="186" bodyend="294" declfile="include/i2cdev.h" declline="236" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -131,23 +157,22 @@
 <para>Take device mutex. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="128" column="11" bodyfile="src/i2cdev.c" bodystart="148" bodyend="162" declfile="include/i2cdev.h" declline="128" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="244" column="11" bodyfile="src/i2cdev.c" bodystart="296" bodyend="321" declfile="include/i2cdev.h" declline="244" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -162,23 +187,96 @@
 <para>Give device mutex. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="138" column="11" bodyfile="src/i2cdev.c" bodystart="164" bodyend="178" declfile="include/i2cdev.h" declline="138" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="252" column="11" bodyfile="src/i2cdev.c" bodystart="323" bodyend="347" declfile="include/i2cdev.h" declline="252" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>esp_err_t</type>
+        <definition>esp_err_t i2c_dev_check_present</definition>
+        <argsstring>(const i2c_dev_t *dev)</argsstring>
+        <name>i2c_dev_check_present</name>
+        <param>
+          <type>const <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+<para>Check the availability of a device on the I2C bus (New Driver) - legacy&apos;s i2c_dev_probe function equivalent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function attempts to communicate with the I2C device to see if it ACKs. It is non-intrusive; if the device is found, any temporary setup for the check is torn down. Uses the new I2C driver logic.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the device descriptor. Pins and address must be configured. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> if the device ACKs (is present), an error code otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="264" column="11" bodyfile="src/i2cdev.c" bodystart="820" bodyend="878" declfile="include/i2cdev.h" declline="264" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>esp_err_t</type>
+        <definition>esp_err_t i2c_dev_probe</definition>
+        <argsstring>(const i2c_dev_t *dev, i2c_dev_type_t operation_type)</argsstring>
+        <name>i2c_dev_probe</name>
+        <param>
+          <type>const <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type><ref refid="group__i2cdev_1ga4ce8352d119fb1c8a4f6e61d7a1f94ad" kindref="member">i2c_dev_type_t</ref></type>
+          <declname>operation_type</declname>
+        </param>
+        <briefdescription>
+<para>Check the availability of a device on the I2C bus (Legacy Driver). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Issue an operation of <computeroutput>operation_type</computeroutput> to the I2C device then stops. Primarily for use with the legacy i2cdev_legacy.c implementation.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Device descriptor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>operation_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Operation type (I2C_DEV_WRITE or I2C_DEV_READ). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> if device is available for the specified operation type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="276" column="11" bodyfile="src/i2cdev.c" bodystart="882" bodyend="890" declfile="include/i2cdev.h" declline="276" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1ga9785ee992dab84bea0d7be83bb6e17fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -206,24 +304,23 @@
           <declname>in_size</declname>
         </param>
         <briefdescription>
-<para>Read from slave device. </para>
+<para>Read from device. </para>
         </briefdescription>
         <detaileddescription>
-<para>Issue a send operation of <computeroutput>out_data</computeroutput> register address, followed by reading <computeroutput>in_size</computeroutput> bytes from slave into <computeroutput>in_data</computeroutput> . Function is thread-safe.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>out_data</parametername>
+<parametername direction="in">out_data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to data to send if non-null </para>
+<para>Data to write before reading (can be NULL if out_size is 0) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -231,7 +328,7 @@
 <parametername>out_size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Size of data to send </para>
+<para>Size of data to write </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -239,7 +336,7 @@
 <parametername direction="out">in_data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to input data buffer </para>
+<para>Buffer to store data read </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -247,17 +344,17 @@
 <parametername>in_size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of byte to read </para>
+<para>Number of bytes to read </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="154" column="11" bodyfile="src/i2cdev.c" bodystart="243" bodyend="273" declfile="include/i2cdev.h" declline="154" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="288" column="11" bodyfile="src/i2cdev.c" bodystart="727" bodyend="739" declfile="include/i2cdev.h" declline="288" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="group__i2cdev_1ga22856483acc1f539d29e07876fc0418a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -285,24 +382,23 @@
           <declname>out_size</declname>
         </param>
         <briefdescription>
-<para>Write to slave device. </para>
+<para>Write to device. </para>
         </briefdescription>
         <detaileddescription>
-<para>Write <computeroutput>out_size</computeroutput> bytes from <computeroutput>out_data</computeroutput> to slave into <computeroutput>out_reg</computeroutput> register address. Function is thread-safe.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>out_reg</parametername>
+<parametername direction="in">out_reg</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to register address to send if non-null </para>
+<para>Register address to write to (can be NULL if out_reg_size is 0) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -315,10 +411,10 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>out_data</parametername>
+<parametername direction="in">out_data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to data to send </para>
+<para>Data to write (can be NULL if out_size is 0) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -326,22 +422,22 @@
 <parametername>out_size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Size of data to send </para>
+<para>Size of data to write </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="170" column="11" bodyfile="src/i2cdev.c" bodystart="275" bodyend="299" declfile="include/i2cdev.h" declline="170" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="300" column="11" bodyfile="src/i2cdev.c" bodystart="741" bodyend="800" declfile="include/i2cdev.h" declline="300" declcolumn="11"/>
       </memberdef>
-      <memberdef kind="function" id="group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
         <definition>esp_err_t i2c_dev_read_reg</definition>
-        <argsstring>(const i2c_dev_t *dev, uint8_t reg, void *in_data, size_t in_size)</argsstring>
+        <argsstring>(const i2c_dev_t *dev, uint8_t reg, void *data, size_t size)</argsstring>
         <name>i2c_dev_read_reg</name>
         <param>
           <type>const <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> *</type>
@@ -353,23 +449,22 @@
         </param>
         <param>
           <type>void *</type>
-          <declname>in_data</declname>
+          <declname>data</declname>
         </param>
         <param>
           <type>size_t</type>
-          <declname>in_size</declname>
+          <declname>size</declname>
         </param>
         <briefdescription>
-<para>Read from register with an 8-bit address. </para>
+<para>Read from device register (8-bit register address) </para>
         </briefdescription>
         <detaileddescription>
-<para>Shortcut to <ref refid="group__i2cdev_1ga9785ee992dab84bea0d7be83bb6e17fc" kindref="member">i2c_dev_read()</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -377,38 +472,38 @@
 <parametername>reg</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Register address </para>
+<para>Command to write before reading </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="out">in_data</parametername>
+<parametername direction="out">data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to input data buffer </para>
+<para>Buffer to store data </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>in_size</parametername>
+<parametername>size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of byte to read </para>
+<para>Number of bytes to read </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="184" column="11" bodyfile="src/i2cdev.c" bodystart="301" bodyend="305" declfile="include/i2cdev.h" declline="184" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="311" column="11" bodyfile="src/i2cdev.c" bodystart="802" bodyend="809" declfile="include/i2cdev.h" declline="311" declcolumn="11"/>
       </memberdef>
-      <memberdef kind="function" id="group__i2cdev_1gad9827abf64603201a084148c0de097ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__i2cdev_1gab72e4e3d7ace047c729b83329c673030" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
         <definition>esp_err_t i2c_dev_write_reg</definition>
-        <argsstring>(const i2c_dev_t *dev, uint8_t reg, const void *out_data, size_t out_size)</argsstring>
+        <argsstring>(const i2c_dev_t *dev, uint8_t reg, const void *data, size_t size)</argsstring>
         <name>i2c_dev_write_reg</name>
         <param>
           <type>const <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> *</type>
@@ -420,23 +515,22 @@
         </param>
         <param>
           <type>const void *</type>
-          <declname>out_data</declname>
+          <declname>data</declname>
         </param>
         <param>
           <type>size_t</type>
-          <declname>out_size</declname>
+          <declname>size</declname>
         </param>
         <briefdescription>
-<para>Write to register with an 8-bit address. </para>
+<para>Write to device register (8-bit register address) </para>
         </briefdescription>
         <detaileddescription>
-<para>Shortcut to <ref refid="group__i2cdev_1ga22856483acc1f539d29e07876fc0418a" kindref="member">i2c_dev_write()</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>dev</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Device descriptor </para>
+<para>Pointer to device descriptor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -444,95 +538,250 @@
 <parametername>reg</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Register address </para>
+<para>Command to write before writing data </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>out_data</parametername>
+<parametername>data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pointer to data to send </para>
+<para>Buffer with data to write </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>out_size</parametername>
+<parametername>size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Size of data to send </para>
+<para>Number of bytes to write </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>ESP_OK on success </para>
+<simplesect kind="return"><para><computeroutput>ESP_OK</computeroutput> on success </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="198" column="11" bodyfile="src/i2cdev.c" bodystart="307" bodyend="311" declfile="include/i2cdev.h" declline="198" declcolumn="11"/>
+        <location file="include/i2cdev.h" line="322" column="11" bodyfile="src/i2cdev.c" bodystart="811" bodyend="818" declfile="include/i2cdev.h" declline="322" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>esp_err_t</type>
+        <definition>esp_err_t i2cdev_get_shared_handle</definition>
+        <argsstring>(i2c_port_t port, void **bus_handle)</argsstring>
+        <name>i2cdev_get_shared_handle</name>
+        <param>
+          <type>i2c_port_t</type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>bus_handle</declname>
+        </param>
+        <briefdescription>
+<para>Get shared I2C bus handle for external ESP-IDF components. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function allows external ESP-IDF components (like esp_lcd) to access the i2cdev-managed I2C bus handle for shared bus operations. This enables thread-safe sharing of the I2C bus between i2cdev-based sensors and native ESP-IDF components.</para>
+<para><simplesect kind="note"><para>USAGE PATTERN:<orderedlist>
+<listitem><para>Initialize i2cdev subsystem with <ref refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kindref="member">i2cdev_init()</ref></para>
+</listitem><listitem><para>Create at least one <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> device on the desired port (this initializes the bus)</para>
+</listitem><listitem><para>Call this function to retrieve the bus handle</para>
+</listitem><listitem><para>Pass the handle to ESP-IDF components (e.g., esp_lcd_new_panel_io_i2c)</para>
+</listitem></orderedlist>
+</para>
+</simplesect>
+<simplesect kind="note"><para>USAGE EXAMPLE: // 1. Initialize i2cdev <ref refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kindref="member">i2cdev_init()</ref>;</para>
+</simplesect>
+// 2. Create a sensor device (initializes the bus) <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> sensor = { .port = I2C_NUM_0, .addr = 0x29, // TSL2591 light sensor .cfg = { .sda_io_num = GPIO_NUM_21, .scl_io_num = GPIO_NUM_22, .master.clk_speed = 400000 } }; i2c_dev_create_mutex(&amp;sensor);</para>
+<para>// 3. Get the shared bus handle i2c_master_bus_handle_t bus_handle; ESP_ERROR_CHECK(i2cdev_get_shared_handle(I2C_NUM_0, (void **)&amp;bus_handle));</para>
+<para>// 4. Use it with esp_lcd or other ESP-IDF components esp_lcd_panel_io_handle_t io_handle; esp_lcd_panel_io_i2c_config_t io_config = { .dev_addr = 0x3C, // SSD1306 display .control_phase_bytes = 1, .dc_bit_offset = 6, .lcd_cmd_bits = 8, .lcd_param_bits = 8, }; ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(bus_handle, &amp;io_config, &amp;io_handle));</para>
+<para>// Both the sensor and display now share the same I2C bus with proper synchronization!</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>I2C port number (e.g., I2C_NUM_0) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">bus_handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to store the bus handle </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ESP_OK on success </para>
+</simplesect>
+<simplesect kind="return"><para>ESP_ERR_INVALID_ARG if port is invalid or bus_handle is NULL </para>
+</simplesect>
+<simplesect kind="return"><para>ESP_ERR_INVALID_STATE if <ref refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kindref="member">i2cdev_init()</ref> was not called or bus for this port is not initialized yet </para>
+</simplesect>
+<simplesect kind="return"><para>ESP_ERR_TIMEOUT if port mutex could not be acquired</para>
+</simplesect>
+<simplesect kind="warning"><para>The returned handle is managed by i2cdev. Do NOT call i2c_del_master_bus() on it directly - i2cdev will handle cleanup when the last device is removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="381" column="11" bodyfile="src/i2cdev.c" bodystart="959" bodyend="1000" declfile="include/i2cdev.h" declline="381" declcolumn="11"/>
       </memberdef>
       </sectiondef>
       <sectiondef kind="define">
       <memberdef kind="define" id="group__i2cdev_1gae91711762e6cea5ce9f67a93b3dd3e59" prot="public" static="no">
         <name>I2CDEV_MAX_STRETCH_TIME</name>
-        <initializer>0x1f</initializer>
+        <initializer>0x00ffffff</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="58" column="9" bodyfile="include/i2cdev.h" bodystart="58" bodyend="-1"/>
+        <location file="include/i2cdev.h" line="81" column="10" bodyfile="include/i2cdev.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1ga8fd3093ff0259fa92d5addd7655b9b28" prot="public" static="no">
+        <name>CONFIG_I2CDEV_TIMEOUT</name>
+        <initializer>1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="86" column="9" bodyfile="include/i2cdev.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1ga5b9fb6be804c27f19d312fc6afa25f9b" prot="public" static="no">
+        <name>CONFIG_I2CDEV_NOLOCK</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="90" column="9" bodyfile="include/i2cdev.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1ga2abd2501d73035d739e0aabd2e5febee" prot="public" static="no">
+        <name>CONFIG_I2CDEV_MAX_DEVICES_PER_PORT</name>
+        <initializer>8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="94" column="9" bodyfile="include/i2cdev.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1ga73f729075b4e8582cf8dd9bc1b75f056" prot="public" static="no">
+        <name>CONFIG_I2CDEV_DEFAULT_SDA_PIN</name>
+        <initializer>21</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="98" column="9" bodyfile="include/i2cdev.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1gafb559472ff3a734a8d4baaaff305f91a" prot="public" static="no">
+        <name>CONFIG_I2CDEV_DEFAULT_SCL_PIN</name>
+        <initializer>22</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="102" column="9" bodyfile="include/i2cdev.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1ga7b29a745c20872ac8ec4f6c12522a1f4" prot="public" static="no">
+        <name>CONFIG_FREERTOS_HZ</name>
+        <initializer>100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="106" column="9" bodyfile="include/i2cdev.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__i2cdev_1gafad1dfc6d0a194c1e84906db33deb806" prot="public" static="no">
+        <name>CONFIG_LOG_MAXIMUM_LEVEL</name>
+        <initializer>3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/i2cdev.h" line="110" column="9" bodyfile="include/i2cdev.h" bodystart="110" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__i2cdev_1ga097ee23eb474674923704d81d376e646" prot="public" static="no">
         <name>I2C_DEV_TAKE_MUTEX</name>
         <param><defname>dev</defname></param>
-        <initializer>        do { \
-        esp_err_t __ = <ref refid="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" kindref="member">i2c_dev_take_mutex</ref>(dev); \
-        if (__ != ESP_OK) return __;\
-    } while (0)</initializer>
+        <initializer>    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t __ = <ref refid="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" kindref="member">i2c_dev_take_mutex</ref>(dev);                                                                                                                                                        \
+        if (__ != ESP_OK)                                                                                                                                                                              \
+            return __;                                                                                                                                                                                 \
+    }                                                                                                                                                                                                  \
+    while (0)</initializer>
         <briefdescription>
+<para>Take device mutex with error checking. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="201" column="9" bodyfile="include/i2cdev.h" bodystart="201" bodyend="-1"/>
+        <location file="include/i2cdev.h" line="386" column="9" bodyfile="include/i2cdev.h" bodystart="386" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__i2cdev_1ga9d3fa5a5f0df1ad3e45350da5d647a22" prot="public" static="no">
         <name>I2C_DEV_GIVE_MUTEX</name>
         <param><defname>dev</defname></param>
-        <initializer>        do { \
-        esp_err_t __ = <ref refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kindref="member">i2c_dev_give_mutex</ref>(dev); \
-        if (__ != ESP_OK) return __;\
-    } while (0)</initializer>
+        <initializer>    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t __ = <ref refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kindref="member">i2c_dev_give_mutex</ref>(dev);                                                                                                                                                        \
+        if (__ != ESP_OK)                                                                                                                                                                              \
+            return __;                                                                                                                                                                                 \
+    }                                                                                                                                                                                                  \
+    while (0)</initializer>
         <briefdescription>
+<para>Give device mutex with error checking. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="206" column="9" bodyfile="include/i2cdev.h" bodystart="206" bodyend="-1"/>
+        <location file="include/i2cdev.h" line="398" column="9" bodyfile="include/i2cdev.h" bodystart="398" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__i2cdev_1gaeb71e2a5bb188971fa26aa14da35fad7" prot="public" static="no">
         <name>I2C_DEV_CHECK</name>
         <param><defname>dev</defname></param>
         <param><defname>X</defname></param>
-        <initializer>        do { \
-        esp_err_t ___ = X; \
-        if (___ != ESP_OK) { \
-            <ref refid="group__i2cdev_1ga9d3fa5a5f0df1ad3e45350da5d647a22" kindref="member">I2C_DEV_GIVE_MUTEX</ref>(dev); \
-            return ___; \
-        } \
-    } while (0)</initializer>
+        <initializer>    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t ___ = X; /* Execute operation */                                                                                                                                                     \
+        if (___ != ESP_OK)                                                                                                                                                                             \
+        {                                                                                                                                                                                              \
+            /* Give mutex ONLY if error occurred */                                                                                                                                                    \
+            <ref refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kindref="member">i2c_dev_give_mutex</ref>(dev);                                                                                                                                                                   \
+            return ___;                                                                                                                                                                                \
+        }                                                                                                                                                                                              \
+    }                                                                                                                                                                                                  \
+    while (0)</initializer>
         <briefdescription>
+<para>Execute operation, assuming mutex is held. Gives mutex ONLY on error. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="211" column="9" bodyfile="include/i2cdev.h" bodystart="211" bodyend="-1"/>
+        <location file="include/i2cdev.h" line="410" column="9" bodyfile="include/i2cdev.h" bodystart="410" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__i2cdev_1ga3522d16d02065700aaa099fc1b5aa9cd" prot="public" static="no">
         <name>I2C_DEV_CHECK_LOGE</name>
@@ -540,29 +789,48 @@
         <param><defname>X</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>        do { \
-        esp_err_t ___ = X; \
-        if (___ != ESP_OK) { \
-            <ref refid="group__i2cdev_1ga9d3fa5a5f0df1ad3e45350da5d647a22" kindref="member">I2C_DEV_GIVE_MUTEX</ref>(dev); \
-            ESP_LOGE(<ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, msg, ## __VA_ARGS__); \
-            return ___; \
-        } \
-    } while (0)</initializer>
+        <initializer>    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t ___ = X; /* Execute operation */                                                                                                                                                     \
+        if (___ != ESP_OK)                                                                                                                                                                             \
+        {                                                                                                                                                                                              \
+            /* Give mutex ONLY if error occurred */                                                                                                                                                    \
+            <ref refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kindref="member">i2c_dev_give_mutex</ref>(dev);                                                                                                                                                                   \
+            ESP_LOGE(<ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, msg, ##__VA_ARGS__);                                                                                                                                                         \
+            return ___;                                                                                                                                                                                \
+        }                                                                                                                                                                                              \
+    }                                                                                                                                                                                                  \
+    while (0)</initializer>
         <briefdescription>
+<para>Execute operation, assuming mutex is held. Gives mutex ONLY on error, logs error. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/i2cdev.h" line="219" column="9" bodyfile="include/i2cdev.h" bodystart="219" bodyend="-1"/>
+        <location file="include/i2cdev.h" line="426" column="9" bodyfile="include/i2cdev.h" bodystart="426" bodyend="-1"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
 <para>ESP-IDF I2C master thread-safe functions for communication with I2C slave</para>
-<para>Copyright (c) 2018 Ruslan V. Uss <ulink url="mailto:unclerus@gmail.com">unclerus@gmail.com</ulink></para>
-<para>MIT Licensed as described in the file LICENSE </para>
+<para>This implementation uses the newer ESP-IDF I2C master driver (v5.0+). For ESP-IDF versions using the legacy I2C driver, use i2cdev_legacy.c instead.</para>
+<para>Copyright (C) 2018 Ruslan V. Uss <ulink url="mailto:unclerus@gmail.com">unclerus@gmail.com</ulink> Updated 2025 by quinkq to use newer ESP-IDF I2C master driver API</para>
+<para>MIT Licensed as described in the file LICENSE</para>
+<para><hruler/>
+ <heading level="1">OPTIONAL I2C PULLUP AUTO-CONFIGURATION </heading>
+</para>
+<para>This library can optionally enable internal I2C pullups when no explicit pullup configuration is provided. Feature is DISABLED by default for backward compatibility (CONFIG_I2CDEV_AUTO_ENABLE_PULLUPS=n).</para>
+<para>Optional auto-pullup (CONFIG_I2CDEV_AUTO_ENABLE_PULLUPS=y):<itemizedlist>
+<listitem><para>If both pullup flags are false (not set/default state), automatically enables internal pullups</para>
+</listitem><listitem><para>Only available on ESP32 family (modern driver)</para>
+</listitem><listitem><para>Legacy driver always uses explicit configuration</para>
+</listitem></itemizedlist>
+</para>
+<para>Example - Enable internal pullups: <ref refid="structi2c__dev__t" kindref="compound">i2c_dev_t</ref> sensor = { .port = I2C_NUM_0, .addr = 0x48, .cfg = { .sda_io_num = GPIO_NUM_21, .scl_io_num = GPIO_NUM_22, .sda_pullup_en = true, // Enable internal pullups .scl_pullup_en = true, // Enable internal pullups .master.clk_speed = 400000 } };</para>
+<para><hruler/>
+ </para>
     </detaileddescription>
   </compounddef>
 </doxygen>

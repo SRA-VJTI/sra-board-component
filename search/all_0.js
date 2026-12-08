@@ -18,8 +18,9 @@ var searchData=
   ['adc_5fhandle_5ft_15',['adc_handle_t',['../adc_8h.html#a1973e31270d9eaf6f7e007b4f12d23f9',1,'adc.h']]],
   ['adc_5fobj_5ft_16',['adc_obj_t',['../structadc__obj__t.html',1,'']]],
   ['adc_5freading_17',['adc_reading',['../unionline__sensor__array.html#adc5d41a5820d2fe86445854659bcd4f9',1,'line_sensor_array']]],
-  ['addr_18',['addr',['../structi2c__dev__t.html#a84ad7180602cb8e36b38c29e5b1c86c6',1,'i2c_dev_t']]],
-  ['alpha_19',['ALPHA',['../mpu6050_8h.html#af5abd28c44c29b7397c84f1fec4b1d84',1,'mpu6050.h']]],
-  ['angle_20',['angle',['../structservo__config.html#a0404b532c9903812101610fb245540e8',1,'servo_config']]],
-  ['avg_5fsensors_21',['avg_sensors',['../mpu6050_8h.html#aad4ab5073aa1052f269ac1327fc0b584',1,'avg_sensors(int16_t *acce_raw_value_avg, int16_t *gyro_raw_value_avg, const int16_t *acce_offs, const int16_t *gyro_offs):&#160;mpu6050.c'],['../mpu6050_8c.html#aad4ab5073aa1052f269ac1327fc0b584',1,'avg_sensors(int16_t *acce_raw_value_avg, int16_t *gyro_raw_value_avg, const int16_t *acce_offs, const int16_t *gyro_offs):&#160;mpu6050.c']]]
+  ['addr_18',['addr',['../structi2c__dev__t.html#af44d3dbfa7d290bf0367e16849e3f2b0',1,'i2c_dev_t']]],
+  ['addr_5fbit_5flen_19',['addr_bit_len',['../structi2c__dev__t.html#a8385e4af92ae0956c03ed0a325a743f2',1,'i2c_dev_t']]],
+  ['alpha_20',['ALPHA',['../mpu6050_8h.html#af5abd28c44c29b7397c84f1fec4b1d84',1,'mpu6050.h']]],
+  ['angle_21',['angle',['../structservo__config.html#a0404b532c9903812101610fb245540e8',1,'servo_config']]],
+  ['avg_5fsensors_22',['avg_sensors',['../mpu6050_8h.html#aad4ab5073aa1052f269ac1327fc0b584',1,'avg_sensors(int16_t *acce_raw_value_avg, int16_t *gyro_raw_value_avg, const int16_t *acce_offs, const int16_t *gyro_offs):&#160;mpu6050.c'],['../mpu6050_8c.html#aad4ab5073aa1052f269ac1327fc0b584',1,'avg_sensors(int16_t *acce_raw_value_avg, int16_t *gyro_raw_value_avg, const int16_t *acce_offs, const int16_t *gyro_offs):&#160;mpu6050.c']]]
 ];

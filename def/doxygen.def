@@ -83,9 +83,9 @@ i2c_port_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'port';
       sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      sec-mem-desc-line = '69';
+      sec-mem-desc-line = '165';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-I2C port number.
+I2C port number (e.g., I2C_NUM_0)
 _EnD_oF_dEf_TeXt_;
       sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -93,35 +93,35 @@ _EnD_oF_dEf_TeXt_;
     }; /* sec-member */
     sec-member = {
       sec-mem-kind = 'variable';
-      sec-mem-id   = 'structi2c__dev__t_1ab070791328671f783f9d6d45af3c4c24';
+      sec-mem-id   = 'structi2c__dev__t_1af44d3dbfa7d290bf0367e16849e3f2b0';
       sec-mem-virt = normal;
       sec-mem-prot = public;
       sec-mem-type = <<_EnD_oF_dEf_TeXt_
-i2c_config_t
-_EnD_oF_dEf_TeXt_;
-      sec-mem-name = 'cfg';
-      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      sec-mem-desc-line = '70';
-      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-I2C driver configuration.
-_EnD_oF_dEf_TeXt_;
-      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
-
-_EnD_oF_dEf_TeXt_;
-    }; /* sec-member */
-    sec-member = {
-      sec-mem-kind = 'variable';
-      sec-mem-id   = 'structi2c__dev__t_1a84ad7180602cb8e36b38c29e5b1c86c6';
-      sec-mem-virt = normal;
-      sec-mem-prot = public;
-      sec-mem-type = <<_EnD_oF_dEf_TeXt_
-uint8_t
+uint16_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'addr';
       sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      sec-mem-desc-line = '71';
+      sec-mem-desc-line = '166';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Unshifted address.
+Device I2C address (e.g., 0x48 for 7-bit)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a8385e4af92ae0956c03ed0a325a743f2';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+i2c_addr_bit_len_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'addr_bit_len';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '167';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Address format: I2C_ADDR_BIT_LEN_7 (default) or I2C_ADDR_BIT_LEN_10.
 _EnD_oF_dEf_TeXt_;
       sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -137,9 +137,63 @@ SemaphoreHandle_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'mutex';
       sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      sec-mem-desc-line = '72';
+      sec-mem-desc-line = '170';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Device mutex.
+Device mutex - Created by i2c_dev_create_mutex()
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a79dc70c8a89c02ed43c70fc53c5a686a';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+void *
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'dev_handle';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '171';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Device handle - Modern driver only, created lazily (when actual I2C operation is performed)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a09cc36373d3126a446a5d3e747d78402';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'sda_pin';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '172';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Actual SDA pin used - Populated after port setup.
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1ad4ee2037507aa7c162b87cbc166ed108';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'scl_pin';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '173';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Actual SCL pin used - Populated after port setup.
 _EnD_oF_dEf_TeXt_;
       sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -155,27 +209,199 @@ uint32_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'timeout_ticks';
       sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      sec-mem-desc-line = '73';
+      sec-mem-desc-line = '176';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
+Clock stretching timeout - Legacy driver only.
 _EnD_oF_dEf_TeXt_;
       sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Hardware I2C bus timeout. On ESP-IDF, this is
-passed to i2c_set_timeout() in target-specific
-register units, not APB ticks. On ESP32-S3,
-values 1-31 select 2^value I2C_SCLK cycles.
-On ESP8266, this is in CPU ticks. Zero uses
-I2CDEV_MAX_STRETCH_TIME. 
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a0acdaf59ec405e2f34129b4e62e7dc9b';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+gpio_num_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'sda_io_num';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '182';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Desired SDA pin (-1 = use Kconfig default)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a621e22077a1d8083a289e1f2b510c383';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+gpio_num_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'scl_io_num';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '183';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Desired SCL pin (-1 = use Kconfig default)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a58e9a82ddbe9112439a4631333dd72ea';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+uint8_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'sda_pullup_en';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '184';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Enable internal SDA pullup (optional)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a153b1e77610012ea9f7ece0e75981a39';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+uint8_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'scl_pullup_en';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '185';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Enable internal SCL pullup (optional)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a4833a59da99ccf0e192f9359143e4e1c';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+uint32_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'clk_flags';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '186';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Bitwise of <tt>I2C_SCLK_SRC_FLAG_**FOR_DFS**</tt> for clk source choice.
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a24ca69a26a222c62e1310bce0bab58a1';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+uint32_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'clk_speed';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '189';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Clock speed in Hz.
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1af6c5b74202d9d3e1d89a9b695fd63c9e';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+struct i2c_dev_t::::
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'master';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '190';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Master-specific config (mimics old i2c_config_t.master)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__dev__t_1a5c7ef6c5461848bfee38352967f70d9f';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+struct i2c_dev_t::
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'cfg';
+      sec-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      sec-mem-desc-line = '191';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Configuration set by device drivers (i2c_config_t compatible layout)
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
 _EnD_oF_dEf_TeXt_;
     }; /* sec-member */
   }; /* cp-section */
   cp-filename  = '/github/workspace/include/i2cdev.h';
-  cp-fileline  = '67';
+  cp-fileline  = '162';
   cp-briefdesc = <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
   cp-documentation = <<_EnD_oF_dEf_TeXt_
 I2C device descriptor
+
+This structure supports both legacy ESP-IDF I2C driver and modern i2c_master driver.
+
+@note INITIALIZATION CHECKLIST - Set these fields before calling i2c_dev_create_mutex():
+
+┌─── REQUIRED (Set by user) ───────────────────────────────────────────┐
+│ - dev->port              - I2C port number (e.g., I2C_NUM_0)         │
+│ - dev->addr              - Device I2C address (e.g., 0x48)           │
+│ - dev->cfg.sda_io_num    - SDA pin (-1 = use Kconfig default)        │
+│ - dev->cfg.scl_io_num    - SCL pin (-1 = use Kconfig default)        │
+│ - dev->cfg.master.clk_speed - Clock speed in Hz (e.g., 400000)       │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─── OPTIONAL (Set by user if needed) ─────────────────────────────────┐
+│ - dev->addr_bit_len      - Address format (defaults to 7-bit) - NEW  │
+│ - dev->cfg.sda_pullup_en - Enable internal SDA pullup                │
+│ - dev->cfg.scl_pullup_en - Enable internal SCL pullup                │
+│ - dev->timeout_ticks     - Legacy driver timeout (legacy only)       │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─── AUTO-POPULATED (library fills these) ─────────────────────────────┐
+│ - dev->mutex             - Device mutex handle                       │
+│ - dev->dev_handle        - I2C device handle (modern driver) - NEW   │
+│ - dev->sda_pin           - Actual SDA pin used by bus                │
+│ - dev->scl_pin           - Actual SCL pin used by bus                │
+└──────────────────────────────────────────────────────────────────────┘
+
+@note BACKWARD COMPATIBILITY DESIGN:
+The custom 'cfg' structure mimics ESP-IDF's deprecated i2c_config_t layout
+to maintain zero-change compatibility with existing device drivers.
+ESP-IDF ≥5.2 deprecated i2c_config_t and split it into separate bus/device
+configs, but this library preserves the familiar field paths like:
+dev->cfg.sda_io_num, dev->cfg.scl_io_num, dev->cfg.master.clk_speed
 _EnD_oF_dEf_TeXt_;
 }; /* struct */
 struct = {
@@ -193,7 +419,7 @@ SemaphoreHandle_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'lock';
       sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      sec-mem-desc-line = '42';
+      sec-mem-desc-line = '57';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -203,15 +429,15 @@ _EnD_oF_dEf_TeXt_;
     }; /* sec-member */
     sec-member = {
       sec-mem-kind = 'variable';
-      sec-mem-id   = 'structi2c__port__state__t_1a6fe22e2744e1a2bdaa4961e6a2e9f636';
+      sec-mem-id   = 'structi2c__port__state__t_1ade26cce6e36c1a8eac4c0b718ff7c7a0';
       sec-mem-virt = normal;
       sec-mem-prot = public;
       sec-mem-type = <<_EnD_oF_dEf_TeXt_
-i2c_config_t
+i2c_master_bus_handle_t
 _EnD_oF_dEf_TeXt_;
-      sec-mem-name = 'config';
+      sec-mem-name = 'bus_handle';
       sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      sec-mem-desc-line = '43';
+      sec-mem-desc-line = '58';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -229,7 +455,61 @@ bool
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'installed';
       sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      sec-mem-desc-line = '44';
+      sec-mem-desc-line = '59';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__port__state__t_1ad0d9bc33ad5cf0dacf7c58e2f357249f';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+uint32_t
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'ref_count';
+      sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      sec-mem-desc-line = '60';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__port__state__t_1a3747b6f9437574ceb73a92e0390a6ba0';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'sda_pin_current';
+      sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      sec-mem-desc-line = '61';
+      sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      sec-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* sec-member */
+    sec-member = {
+      sec-mem-kind = 'variable';
+      sec-mem-id   = 'structi2c__port__state__t_1a3a5bde50371c96ab31d579a8c9946d3c';
+      sec-mem-virt = normal;
+      sec-mem-prot = public;
+      sec-mem-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+      sec-mem-name = 'scl_pin_current';
+      sec-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      sec-mem-desc-line = '62';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -239,7 +519,7 @@ _EnD_oF_dEf_TeXt_;
     }; /* sec-member */
   }; /* cp-section */
   cp-filename  = '/github/workspace/src/i2cdev.c';
-  cp-fileline  = '41';
+  cp-fileline  = '55';
   cp-briefdesc = <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -262,7 +542,7 @@ uint8_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'framebuffer';
       sec-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      sec-mem-desc-line = '49';
+      sec-mem-desc-line = '51';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -280,7 +560,7 @@ uint8_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'configured_brightness';
       sec-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      sec-mem-desc-line = '50';
+      sec-mem-desc-line = '52';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -298,7 +578,7 @@ spi_device_handle_t
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'spi_device';
       sec-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      sec-mem-desc-line = '51';
+      sec-mem-desc-line = '53';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -316,7 +596,7 @@ bool
 _EnD_oF_dEf_TeXt_;
       sec-mem-name = 'initialized';
       sec-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      sec-mem-desc-line = '52';
+      sec-mem-desc-line = '54';
       sec-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -326,7 +606,7 @@ _EnD_oF_dEf_TeXt_;
     }; /* sec-member */
   }; /* cp-section */
   cp-filename  = '/github/workspace/include/led_matrix.h';
-  cp-fileline  = '48';
+  cp-fileline  = '50';
   cp-briefdesc = <<_EnD_oF_dEf_TeXt_
 Handle and framebuffer for one MAX7219-driven 8x8 LED matrix.
 _EnD_oF_dEf_TeXt_;
@@ -1301,10 +1581,136 @@ file = {
       define-mem-prot = public;
       define-mem-name = 'I2CDEV_MAX_STRETCH_TIME';
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-0x1f
+0x00ffffff
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      define-mem-desc-line = '58';
+      define-mem-desc-line = '81';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1ga8fd3093ff0259fa92d5addd7655b9b28';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_I2CDEV_TIMEOUT';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+1000
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '86';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1ga5b9fb6be804c27f19d312fc6afa25f9b';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_I2CDEV_NOLOCK';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+0
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '90';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1ga2abd2501d73035d739e0aabd2e5febee';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_I2CDEV_MAX_DEVICES_PER_PORT';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+8
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '94';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1ga73f729075b4e8582cf8dd9bc1b75f056';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_I2CDEV_DEFAULT_SDA_PIN';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+21
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '98';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1gafb559472ff3a734a8d4baaaff305f91a';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_I2CDEV_DEFAULT_SCL_PIN';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+22
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '102';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1ga7b29a745c20872ac8ec4f6c12522a1f4';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_FREERTOS_HZ';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+100
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '106';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'group__i2cdev_1gafad1dfc6d0a194c1e84906db33deb806';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'CONFIG_LOG_MAXIMUM_LEVEL';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+3
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      define-mem-desc-line = '110';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1322,15 +1728,18 @@ _EnD_oF_dEf_TeXt_;
         define-mem-def-name = 'dev';
       }; /*        define-mem-def--param */
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        esp_err_t __ = i2c_dev_take_mutex(dev); \
-        if (__ != ESP_OK) return __;\
-    } while (0)
+    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t __ = i2c_dev_take_mutex(dev);                                                                                                                                                        \
+        if (__ != ESP_OK)                                                                                                                                                                              \
+            return __;                                                                                                                                                                                 \
+    }                                                                                                                                                                                                  \
+    while (0)
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      define-mem-desc-line = '201';
+      define-mem-desc-line = '386';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
+Take device mutex with error checking.
 _EnD_oF_dEf_TeXt_;
       define-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -1346,15 +1755,18 @@ _EnD_oF_dEf_TeXt_;
         define-mem-def-name = 'dev';
       }; /*        define-mem-def--param */
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        esp_err_t __ = i2c_dev_give_mutex(dev); \
-        if (__ != ESP_OK) return __;\
-    } while (0)
+    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t __ = i2c_dev_give_mutex(dev);                                                                                                                                                        \
+        if (__ != ESP_OK)                                                                                                                                                                              \
+            return __;                                                                                                                                                                                 \
+    }                                                                                                                                                                                                  \
+    while (0)
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      define-mem-desc-line = '206';
+      define-mem-desc-line = '398';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
+Give device mutex with error checking.
 _EnD_oF_dEf_TeXt_;
       define-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -1373,18 +1785,22 @@ _EnD_oF_dEf_TeXt_;
         define-mem-def-name = 'X';
       }; /*        define-mem-def--param */
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        esp_err_t ___ = X; \
-        if (___ != ESP_OK) { \
-            I2C_DEV_GIVE_MUTEX(dev); \
-            return ___; \
-        } \
-    } while (0)
+    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t ___ = X; /* Execute operation */                                                                                                                                                     \
+        if (___ != ESP_OK)                                                                                                                                                                             \
+        {                                                                                                                                                                                              \
+            /* Give mutex ONLY if error occurred */                                                                                                                                                    \
+            i2c_dev_give_mutex(dev);                                                                                                                                                                   \
+            return ___;                                                                                                                                                                                \
+        }                                                                                                                                                                                              \
+    }                                                                                                                                                                                                  \
+    while (0)
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      define-mem-desc-line = '211';
+      define-mem-desc-line = '410';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
+Execute operation, assuming mutex is held. Gives mutex ONLY on error.
 _EnD_oF_dEf_TeXt_;
       define-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
@@ -1409,63 +1825,97 @@ _EnD_oF_dEf_TeXt_;
         define-mem-def-name = '...';
       }; /*        define-mem-def--param */
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        esp_err_t ___ = X; \
-        if (___ != ESP_OK) { \
-            I2C_DEV_GIVE_MUTEX(dev); \
-            ESP_LOGE(TAG, msg, ## __VA_ARGS__); \
-            return ___; \
-        } \
-    } while (0)
+    do                                                                                                                                                                                                 \
+    {                                                                                                                                                                                                  \
+        esp_err_t ___ = X; /* Execute operation */                                                                                                                                                     \
+        if (___ != ESP_OK)                                                                                                                                                                             \
+        {                                                                                                                                                                                              \
+            /* Give mutex ONLY if error occurred */                                                                                                                                                    \
+            i2c_dev_give_mutex(dev);                                                                                                                                                                   \
+            ESP_LOGE(TAG, msg, ##__VA_ARGS__);                                                                                                                                                         \
+            return ___;                                                                                                                                                                                \
+        }                                                                                                                                                                                              \
+    }                                                                                                                                                                                                  \
+    while (0)
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      define-mem-desc-line = '219';
+      define-mem-desc-line = '426';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
+Execute operation, assuming mutex is held. Gives mutex ONLY on error, logs error.
 _EnD_oF_dEf_TeXt_;
       define-mem-documentation = <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
     }; /* define-member */
     };
+    enum = {
+    enum-member = {
+      enum-mem-kind = 'enum';
+      enum-mem-id   = 'group__i2cdev_1ga4ce8352d119fb1c8a4f6e61d7a1f94ad';
+      enum-mem-virt = normal;
+      enum-mem-prot = public;
+      enum-mem-name = 'i2c_dev_type_t';
+      enum-mem-enum = { enum-name = I2C_DEV_WRITE; enum-value = '= 0'; };
+      enum-mem-enum = { enum-name = I2C_DEV_READ; };
+      enum-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      enum-mem-desc-line = '120';
+      enum-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+I2C transaction type for legacy probe.
+_EnD_oF_dEf_TeXt_;
+      enum-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* enum-member */
+    };
     func = {
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b';
+      func-mem-id   = 'group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
 esp_err_t
 _EnD_oF_dEf_TeXt_;
       func-mem-name = 'i2cdev_init';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void
+_EnD_oF_dEf_TeXt_;
+      }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '89';
+      func-mem-desc-line = '202';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Init library.
+Initialize I2C subsystem (port mutexes and internal states)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-The function must be called before any other
-functions of this library.
+@note This should be called once at the beginning of your application
+before any I2C devices are initialized.
 
 @return ESP_OK on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1ga320d9f51aab144397f75448801aa85e4';
+      func-mem-id   = 'group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
 esp_err_t
 _EnD_oF_dEf_TeXt_;
       func-mem-name = 'i2cdev_done';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void
+_EnD_oF_dEf_TeXt_;
+      }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '98';
+      func-mem-desc-line = '212';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Finish work with library.
+Release I2C subsystem (deletes all devices, buses, and mutexes)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Uninstall i2c drivers.
+@note Call this when no more I2C operations will be performed
+to clean up resources.
 
 @return ESP_OK on success
 _EnD_oF_dEf_TeXt_;
@@ -1486,15 +1936,18 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '108';
+      func-mem-desc-line = '225';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Create mutex for device descriptor.
+Create mutex for device descriptor and register device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
+@note IMPORTANT: Before calling this function, you must properly initialize the i2c_dev_t
+      structure with device address, port, and pin settings. For ESP-IDF legacy driver,
+      set pins in dev->cfg.sda_io_num and dev->cfg.scl_io_num. For newer ESP-IDF version,
+      either method is compatible. See the structure documentation for details.
 
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -1513,15 +1966,16 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '118';
+      func-mem-desc-line = '236';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Delete mutex for device descriptor.
+Delete mutex for device descriptor and perform device cleanup.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
+@note This function performs cleanup tasks including removing the device from the
+      I2C bus, deregistering it, and deleting its mutex.
 
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -1540,15 +1994,13 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '128';
+      func-mem-desc-line = '244';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Take device mutex.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
-
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -1567,15 +2019,77 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '138';
+      func-mem-desc-line = '252';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Give device mutex.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_dev_check_present';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      func-mem-desc-line = '264';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Check the availability of a device on the I2C bus (New Driver) - legacy's i2c_dev_probe function equivalent.
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+This function attempts to communicate with the I2C device to see if it ACKs.
+It is non-intrusive; if the device is found, any temporary setup for
+the check is torn down. Uses the new I2C driver logic.
 
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to the device descriptor. Pins and address must be configured.
+@return <tt>ESP_OK</tt> if the device ACKs (is present), an error code otherwise.
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_dev_probe';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_dev_type_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'operation_type';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      func-mem-desc-line = '276';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Check the availability of a device on the I2C bus (Legacy Driver).
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+Issue an operation of <tt>operation_type</tt> to the I2C device then stops.
+Primarily for use with the legacy i2cdev_legacy.c implementation.
+
+@param dev Device descriptor.
+@param operation_type Operation type (I2C_DEV_WRITE or I2C_DEV_READ).
+@return <tt>ESP_OK</tt> if device is available for the specified operation type.
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -1618,21 +2132,17 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'in_size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '154';
+      func-mem-desc-line = '288';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Read from slave device.
+Read from device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Issue a send operation of \p out_data register address, followed by reading \p in_size bytes
-from slave into \p in_data .
-Function is thread-safe.
-
-@param dev Device descriptor
-@param out_data Pointer to data to send if non-null
-@param out_size Size of data to send
-@param [out] in_data Pointer to input data buffer
-@param in_size Number of byte to read
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@param [in] out_data Data to write before reading (can be NULL if out_size is 0)
+@param out_size Size of data to write
+@param [out] in_data Buffer to store data read
+@param in_size Number of bytes to read
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -1675,25 +2185,22 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'out_size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '170';
+      func-mem-desc-line = '300';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Write to slave device.
+Write to device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Write \p out_size bytes from \p out_data to slave into \p out_reg register address.
-Function is thread-safe.
-
-@param dev Device descriptor
-@param out_reg Pointer to register address to send if non-null
+@param dev Pointer to device descriptor
+@param [in] out_reg Register address to write to (can be NULL if out_reg_size is 0)
 @param out_reg_size Size of register address
-@param out_data Pointer to data to send
-@param out_size Size of data to send
-@return ESP_OK on success
+@param [in] out_data Data to write (can be NULL if out_size is 0)
+@param out_size Size of data to write
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc';
+      func-mem-id   = 'group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
@@ -1716,32 +2223,30 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 void *
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'in_data';
+        func-mem-param-declname = 'data';
       }; /*        func-mem-param--param */
       func-mem-param = {
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 size_t
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'in_size';
+        func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '184';
+      func-mem-desc-line = '311';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Read from register with an 8-bit address.
+Read from device register (8-bit register address)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Shortcut to ::i2c_dev_read().
-
-@param dev Device descriptor
-@param reg Register address
-@param [out] in_data Pointer to input data buffer
-@param in_size Number of byte to read
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@param reg Command to write before reading
+@param [out] data Buffer to store data
+@param size Number of bytes to read
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1gad9827abf64603201a084148c0de097ec';
+      func-mem-id   = 'group__i2cdev_1gab72e4e3d7ace047c729b83329c673030';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
@@ -1764,49 +2269,109 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 const void *
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'out_data';
+        func-mem-param-declname = 'data';
       }; /*        func-mem-param--param */
       func-mem-param = {
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 size_t
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'out_size';
+        func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      func-mem-desc-line = '198';
+      func-mem-desc-line = '322';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Write to register with an 8-bit address.
+Write to device register (8-bit register address)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Shortcut to ::i2c_dev_write().
-
-@param dev Device descriptor
-@param reg Register address
-@param out_data Pointer to data to send
-@param out_size Size of data to send
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@param reg Command to write before writing data
+@param data Buffer with data to write
+@param size Number of bytes to write
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
-    };
-    var = {
-    var-member = {
-      var-mem-kind = 'variable';
-      var-mem-id   = 'group__i2cdev_1gafc659d089f5608a17e8650e59a7e26fc';
-      var-mem-virt = normal;
-      var-mem-prot = public;
-      var-mem-type = <<_EnD_oF_dEf_TeXt_
-SemaphoreHandle_t
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
 _EnD_oF_dEf_TeXt_;
-      var-mem-name = 'mutex';
-      var-mem-desc-file = '/github/workspace/include/i2cdev.h';
-      var-mem-desc-line = '62';
-      var-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+      func-mem-name = 'i2cdev_get_shared_handle';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_port_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'port';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void **
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'bus_handle';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/include/i2cdev.h';
+      func-mem-desc-line = '381';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Get shared I2C bus handle for external ESP-IDF components.
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+This function allows external ESP-IDF components (like esp_lcd) to access
+the i2cdev-managed I2C bus handle for shared bus operations. This enables
+thread-safe sharing of the I2C bus between i2cdev-based sensors and native
+ESP-IDF components.
 
-_EnD_oF_dEf_TeXt_;
-      var-mem-documentation = <<_EnD_oF_dEf_TeXt_
+@note USAGE PATTERN:
+1. Initialize i2cdev subsystem with i2cdev_init()
+2. Create at least one i2c_dev_t device on the desired port (this initializes the bus)
+3. Call this function to retrieve the bus handle
+4. Pass the handle to ESP-IDF components (e.g., esp_lcd_new_panel_io_i2c)
 
+@note USAGE EXAMPLE:
+// 1. Initialize i2cdev
+i2cdev_init();
+
+// 2. Create a sensor device (initializes the bus)
+i2c_dev_t sensor = {
+    .port = I2C_NUM_0,
+    .addr = 0x29,  // TSL2591 light sensor
+    .cfg = {
+        .sda_io_num = GPIO_NUM_21,
+        .scl_io_num = GPIO_NUM_22,
+        .master.clk_speed = 400000
+    }
+};
+i2c_dev_create_mutex(&sensor);
+
+// 3. Get the shared bus handle
+i2c_master_bus_handle_t bus_handle;
+ESP_ERROR_CHECK(i2cdev_get_shared_handle(I2C_NUM_0, (void **)&bus_handle));
+
+// 4. Use it with esp_lcd or other ESP-IDF components
+esp_lcd_panel_io_handle_t io_handle;
+esp_lcd_panel_io_i2c_config_t io_config = {
+    .dev_addr = 0x3C,  // SSD1306 display
+    .control_phase_bytes = 1,
+    .dc_bit_offset = 6,
+    .lcd_cmd_bits = 8,
+    .lcd_param_bits = 8,
+};
+ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(bus_handle, &io_config, &io_handle));
+
+// Both the sensor and display now share the same I2C bus with proper synchronization!
+
+@param port I2C port number (e.g., I2C_NUM_0)
+@param [out] bus_handle Pointer to store the bus handle
+@return ESP_OK on success
+@return ESP_ERR_INVALID_ARG if port is invalid or bus_handle is NULL
+@return ESP_ERR_INVALID_STATE if i2cdev_init() was not called or bus for this port is not initialized yet
+@return ESP_ERR_TIMEOUT if port mutex could not be acquired
+
+@warning The returned handle is managed by i2cdev. Do NOT call i2c_del_master_bus()
+         on it directly - i2cdev will handle cleanup when the last device is removed.
 _EnD_oF_dEf_TeXt_;
-    }; /* var-member */
+    }; /* func-member */
     };
   file-full-name  = '/github/workspace/include/i2cdev.h';
   file-first-line = '1';
@@ -1833,7 +2398,7 @@ file = {
 8
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      define-mem-desc-line = '35';
+      define-mem-desc-line = '37';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1851,7 +2416,7 @@ _EnD_oF_dEf_TeXt_;
 8
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      define-mem-desc-line = '36';
+      define-mem-desc-line = '38';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1877,7 +2442,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'matrix';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '56';
+      func-mem-desc-line = '58';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1919,7 +2484,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'on';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '59';
+      func-mem-desc-line = '61';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1955,7 +2520,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'pixels';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '63';
+      func-mem-desc-line = '65';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -1986,7 +2551,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-array = '[LED_MATRIX_HEIGHT]';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '67';
+      func-mem-desc-line = '69';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -2010,7 +2575,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'matrix';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '71';
+      func-mem-desc-line = '73';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -2034,7 +2599,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'matrix';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '74';
+      func-mem-desc-line = '76';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -2064,7 +2629,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'brightness';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '77';
+      func-mem-desc-line = '79';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -2094,7 +2659,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'enabled';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '81';
+      func-mem-desc-line = '83';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -2118,7 +2683,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'matrix';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/include/led_matrix.h';
-      func-mem-desc-line = '85';
+      func-mem-desc-line = '87';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -8716,24 +9281,15 @@ file = {
     define = {
     define-member = {
       define-mem-kind = 'define';
-      define-mem-id   = 'i2cdev_8c_1a423c4afe004688f73eebf7426cbfb9eb';
+      define-mem-id   = 'i2cdev_8c_1a99ad7e736c5c3f82391eb4c772f359b3';
       define-mem-virt = normal;
       define-mem-prot = public;
-      define-mem-name = 'SEMAPHORE_TAKE';
-      define-mem-param  = {
-        define-mem-def-name = 'port';
-      }; /*        define-mem-def--param */
+      define-mem-name = 'I2C_ADDR_BIT_LEN_10';
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        if (!xSemaphoreTake(states[port].lock, pdMS_TO_TICKS(CONFIG_I2CDEV_TIMEOUT))) \
-        { \
-            ESP_LOGE(TAG, "Could not take port mutex %d", port); \
-            return ESP_ERR_TIMEOUT; \
-        } \
-        } while (0)
+1
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      define-mem-desc-line = '53';
+      define-mem-desc-line = '47';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -8743,24 +9299,69 @@ _EnD_oF_dEf_TeXt_;
     }; /* define-member */
     define-member = {
       define-mem-kind = 'define';
-      define-mem-id   = 'i2cdev_8c_1a28a94ff9b7ccdbfec8e18e66ba103c16';
+      define-mem-id   = 'i2cdev_8c_1ae38f4aed31c0babd5a79695ac22e76e2';
       define-mem-virt = normal;
       define-mem-prot = public;
-      define-mem-name = 'SEMAPHORE_GIVE';
-      define-mem-param  = {
-        define-mem-def-name = 'port';
-      }; /*        define-mem-def--param */
+      define-mem-name = 'I2C_DEFAULT_FREQ_HZ';
       define-mem-initializer = <<_EnD_oF_dEf_TeXt_
-        do { \
-        if (!xSemaphoreGive(states[port].lock)) \
-        { \
-            ESP_LOGE(TAG, "Could not give port mutex %d", port); \
-            return ESP_FAIL; \
-        } \
-        } while (0)
+400000
 _EnD_oF_dEf_TeXt_;
       define-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      define-mem-desc-line = '65';
+      define-mem-desc-line = '50';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'i2cdev_8c_1a49b77ffeb4c9adc2d7f2b0902fed743e';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'I2C_MAX_RETRIES';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+3
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      define-mem-desc-line = '51';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'i2cdev_8c_1a12157abd16b09ebaafb1d00646e25f01';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'I2C_RETRY_BASE_DELAY_MS';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+20
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      define-mem-desc-line = '52';
+      define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      define-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* define-member */
+    define-member = {
+      define-mem-kind = 'define';
+      define-mem-id   = 'i2cdev_8c_1a31817066d79dfd46a35241ae6a164e33';
+      define-mem-virt = normal;
+      define-mem-prot = public;
+      define-mem-name = 'I2CDEV_MAX_STACK_ALLOC_SIZE';
+      define-mem-initializer = <<_EnD_oF_dEf_TeXt_
+32
+_EnD_oF_dEf_TeXt_;
+      define-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      define-mem-desc-line = '53';
       define-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -8772,41 +9373,50 @@ _EnD_oF_dEf_TeXt_;
     func = {
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b';
+      func-mem-id   = 'i2cdev_8c_1a58a1bf9e1cd2fc3223d523632afd9a74';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'register_device';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '69';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
 esp_err_t
 _EnD_oF_dEf_TeXt_;
       func-mem-name = 'i2cdev_init';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void
+_EnD_oF_dEf_TeXt_;
+      }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '74';
+      func-mem-desc-line = '91';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Init library.
+Initialize I2C subsystem (port mutexes and internal states)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-The function must be called before any other
-functions of this library.
-
-@return ESP_OK on success
-_EnD_oF_dEf_TeXt_;
-    }; /* func-member */
-    func-member = {
-      func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1ga320d9f51aab144397f75448801aa85e4';
-      func-mem-virt = normal;
-      func-mem-prot = public;
-      func-mem-type = <<_EnD_oF_dEf_TeXt_
-esp_err_t
-_EnD_oF_dEf_TeXt_;
-      func-mem-name = 'i2cdev_done';
-      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '97';
-      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Finish work with library.
-_EnD_oF_dEf_TeXt_;
-      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Uninstall i2c drivers.
+@note This should be called once at the beginning of your application
+before any I2C devices are initialized.
 
 @return ESP_OK on success
 _EnD_oF_dEf_TeXt_;
@@ -8827,15 +9437,18 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '118';
+      func-mem-desc-line = '128';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Create mutex for device descriptor.
+Create mutex for device descriptor and register device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
+@note IMPORTANT: Before calling this function, you must properly initialize the i2c_dev_t
+      structure with device address, port, and pin settings. For ESP-IDF legacy driver,
+      set pins in dev->cfg.sda_io_num and dev->cfg.scl_io_num. For newer ESP-IDF version,
+      either method is compatible. See the structure documentation for details.
 
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -8854,15 +9467,16 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '136';
+      func-mem-desc-line = '186';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Delete mutex for device descriptor.
+Delete mutex for device descriptor and perform device cleanup.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
+@note This function performs cleanup tasks including removing the device from the
+      I2C bus, deregistering it, and deleting its mutex.
 
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -8881,15 +9495,13 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '148';
+      func-mem-desc-line = '296';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Take device mutex.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
-
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -8908,50 +9520,18 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '164';
+      func-mem-desc-line = '323';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Give device mutex.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-This function does nothing if option CONFIG_I2CDEV_NOLOCK is enabled.
-
-@param dev Device descriptor
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'i2cdev_8c_1accdfe988e64b1dffe901311f4b29ef21';
-      func-mem-virt = normal;
-      func-mem-prot = public;
-      func-mem-type = <<_EnD_oF_dEf_TeXt_
-static bool
-_EnD_oF_dEf_TeXt_;
-      func-mem-name = 'cfg_equal';
-      func-mem-param = {
-        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
-const i2c_config_t *
-_EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'a';
-      }; /*        func-mem-param--param */
-      func-mem-param = {
-        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
-const i2c_config_t *
-_EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'b';
-      }; /*        func-mem-param--param */
-      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '180';
-      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-
-_EnD_oF_dEf_TeXt_;
-      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-
-_EnD_oF_dEf_TeXt_;
-    }; /* func-member */
-    func-member = {
-      func-mem-kind = 'function';
-      func-mem-id   = 'i2cdev_8c_1a0bccfd5a864d6d9d7197794c35b2c08c';
+      func-mem-id   = 'i2cdev_8c_1abad87939172319fcb57a91a97a09336c';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
@@ -8960,12 +9540,252 @@ _EnD_oF_dEf_TeXt_;
       func-mem-name = 'i2c_setup_port';
       func-mem-param = {
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
-const i2c_dev_t *
+i2c_dev_t *
 _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'dev';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '193';
+      func-mem-desc-line = '352';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'i2cdev_8c_1af0b400b66caf53c8424a413fc4c8fea2';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_setup_device';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '497';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'i2cdev_8c_1a061833fed40757b12b4c800026caa115';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_do_operation_with_retry';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t(*)(i2c_master_dev_handle_t, const void *, size_t, void *, size_t, int)
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'i2c_func';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_size';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '613';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'i2cdev_8c_1a5d94a8234e1e2f59de38f4dfebce786e';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_master_transmit_wrapper';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_master_dev_handle_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'handle';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'timeout_ms';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '712';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'i2cdev_8c_1a27b8b513279d2f846dc8298275308380';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_master_receive_wrapper';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_master_dev_handle_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'handle';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'timeout_ms';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '717';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'i2cdev_8c_1a259ab9bf69b516d408f971b6ddbfa3e1';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+static esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_master_transmit_receive_wrapper';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_master_dev_handle_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'handle';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'write_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_buffer';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+size_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'read_size';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+int
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'timeout_ms';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '722';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -9013,21 +9833,17 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'in_size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '243';
+      func-mem-desc-line = '727';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Read from slave device.
+Read from device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Issue a send operation of \p out_data register address, followed by reading \p in_size bytes
-from slave into \p in_data .
-Function is thread-safe.
-
-@param dev Device descriptor
-@param out_data Pointer to data to send if non-null
-@param out_size Size of data to send
-@param [out] in_data Pointer to input data buffer
-@param in_size Number of byte to read
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@param [in] out_data Data to write before reading (can be NULL if out_size is 0)
+@param out_size Size of data to write
+@param [out] in_data Buffer to store data read
+@param in_size Number of bytes to read
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
@@ -9070,25 +9886,22 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'out_size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '275';
+      func-mem-desc-line = '741';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Write to slave device.
+Write to device.
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Write \p out_size bytes from \p out_data to slave into \p out_reg register address.
-Function is thread-safe.
-
-@param dev Device descriptor
-@param out_reg Pointer to register address to send if non-null
+@param dev Pointer to device descriptor
+@param [in] out_reg Register address to write to (can be NULL if out_reg_size is 0)
 @param out_reg_size Size of register address
-@param out_data Pointer to data to send
-@param out_size Size of data to send
-@return ESP_OK on success
+@param [in] out_data Data to write (can be NULL if out_size is 0)
+@param out_size Size of data to write
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc';
+      func-mem-id   = 'group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
@@ -9111,32 +9924,30 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 void *
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'in_data';
+        func-mem-param-declname = 'data';
       }; /*        func-mem-param--param */
       func-mem-param = {
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 size_t
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'in_size';
+        func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '301';
+      func-mem-desc-line = '802';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Read from register with an 8-bit address.
+Read from device register (8-bit register address)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Shortcut to ::i2c_dev_read().
-
-@param dev Device descriptor
-@param reg Register address
-@param [out] in_data Pointer to input data buffer
-@param in_size Number of byte to read
-@return ESP_OK on success
+@param dev Pointer to device descriptor
+@param reg Command to write before reading
+@param [out] data Buffer to store data
+@param size Number of bytes to read
+@return <tt>ESP_OK</tt> on success
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     func-member = {
       func-mem-kind = 'function';
-      func-mem-id   = 'group__i2cdev_1gad9827abf64603201a084148c0de097ec';
+      func-mem-id   = 'group__i2cdev_1gab72e4e3d7ace047c729b83329c673030';
       func-mem-virt = normal;
       func-mem-prot = public;
       func-mem-type = <<_EnD_oF_dEf_TeXt_
@@ -9159,27 +9970,197 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 const void *
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'out_data';
+        func-mem-param-declname = 'data';
       }; /*        func-mem-param--param */
       func-mem-param = {
         func-mem-param-type = <<_EnD_oF_dEf_TeXt_
 size_t
 _EnD_oF_dEf_TeXt_;
-        func-mem-param-declname = 'out_size';
+        func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      func-mem-desc-line = '307';
+      func-mem-desc-line = '811';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
-Write to register with an 8-bit address.
+Write to device register (8-bit register address)
 _EnD_oF_dEf_TeXt_;
       func-mem-documentation = <<_EnD_oF_dEf_TeXt_
-Shortcut to ::i2c_dev_write().
+@param dev Pointer to device descriptor
+@param reg Command to write before writing data
+@param data Buffer with data to write
+@param size Number of bytes to write
+@return <tt>ESP_OK</tt> on success
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_dev_check_present';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev_const';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '820';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Check the availability of a device on the I2C bus (New Driver) - legacy's i2c_dev_probe function equivalent.
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+This function attempts to communicate with the I2C device to see if it ACKs.
+It is non-intrusive; if the device is found, any temporary setup for
+the check is torn down. Uses the new I2C driver logic.
 
-@param dev Device descriptor
-@param reg Register address
-@param out_data Pointer to data to send
-@param out_size Size of data to send
+@param dev Pointer to the device descriptor. Pins and address must be configured.
+@return <tt>ESP_OK</tt> if the device ACKs (is present), an error code otherwise.
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2c_dev_probe';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+const i2c_dev_t *
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'dev';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_dev_type_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'operation_type';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '882';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Check the availability of a device on the I2C bus (Legacy Driver).
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+Issue an operation of <tt>operation_type</tt> to the I2C device then stops.
+Primarily for use with the legacy i2cdev_legacy.c implementation.
+
+@param dev Device descriptor.
+@param operation_type Operation type (I2C_DEV_WRITE or I2C_DEV_READ).
+@return <tt>ESP_OK</tt> if device is available for the specified operation type.
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2cdev_done';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void
+_EnD_oF_dEf_TeXt_;
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '893';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Release I2C subsystem (deletes all devices, buses, and mutexes)
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+@note Call this when no more I2C operations will be performed
+to clean up resources.
+
 @return ESP_OK on success
+_EnD_oF_dEf_TeXt_;
+    }; /* func-member */
+    func-member = {
+      func-mem-kind = 'function';
+      func-mem-id   = 'group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2';
+      func-mem-virt = normal;
+      func-mem-prot = public;
+      func-mem-type = <<_EnD_oF_dEf_TeXt_
+esp_err_t
+_EnD_oF_dEf_TeXt_;
+      func-mem-name = 'i2cdev_get_shared_handle';
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+i2c_port_t
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'port';
+      }; /*        func-mem-param--param */
+      func-mem-param = {
+        func-mem-param-type = <<_EnD_oF_dEf_TeXt_
+void **
+_EnD_oF_dEf_TeXt_;
+        func-mem-param-declname = 'bus_handle';
+      }; /*        func-mem-param--param */
+      func-mem-desc-file = '/github/workspace/src/i2cdev.c';
+      func-mem-desc-line = '959';
+      func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
+Get shared I2C bus handle for external ESP-IDF components.
+_EnD_oF_dEf_TeXt_;
+      func-mem-documentation = <<_EnD_oF_dEf_TeXt_
+This function allows external ESP-IDF components (like esp_lcd) to access
+the i2cdev-managed I2C bus handle for shared bus operations. This enables
+thread-safe sharing of the I2C bus between i2cdev-based sensors and native
+ESP-IDF components.
+
+@note USAGE PATTERN:
+1. Initialize i2cdev subsystem with i2cdev_init()
+2. Create at least one i2c_dev_t device on the desired port (this initializes the bus)
+3. Call this function to retrieve the bus handle
+4. Pass the handle to ESP-IDF components (e.g., esp_lcd_new_panel_io_i2c)
+
+@note USAGE EXAMPLE:
+// 1. Initialize i2cdev
+i2cdev_init();
+
+// 2. Create a sensor device (initializes the bus)
+i2c_dev_t sensor = {
+    .port = I2C_NUM_0,
+    .addr = 0x29,  // TSL2591 light sensor
+    .cfg = {
+        .sda_io_num = GPIO_NUM_21,
+        .scl_io_num = GPIO_NUM_22,
+        .master.clk_speed = 400000
+    }
+};
+i2c_dev_create_mutex(&sensor);
+
+// 3. Get the shared bus handle
+i2c_master_bus_handle_t bus_handle;
+ESP_ERROR_CHECK(i2cdev_get_shared_handle(I2C_NUM_0, (void **)&bus_handle));
+
+// 4. Use it with esp_lcd or other ESP-IDF components
+esp_lcd_panel_io_handle_t io_handle;
+esp_lcd_panel_io_i2c_config_t io_config = {
+    .dev_addr = 0x3C,  // SSD1306 display
+    .control_phase_bytes = 1,
+    .dc_bit_offset = 6,
+    .lcd_cmd_bits = 8,
+    .lcd_param_bits = 8,
+};
+ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(bus_handle, &io_config, &io_handle));
+
+// Both the sensor and display now share the same I2C bus with proper synchronization!
+
+@param port I2C port number (e.g., I2C_NUM_0)
+@param [out] bus_handle Pointer to store the bus handle
+@return ESP_OK on success
+@return ESP_ERR_INVALID_ARG if port is invalid or bus_handle is NULL
+@return ESP_ERR_INVALID_STATE if i2cdev_init() was not called or bus for this port is not initialized yet
+@return ESP_ERR_TIMEOUT if port mutex could not be acquired
+
+@warning The returned handle is managed by i2cdev. Do NOT call i2c_del_master_bus()
+         on it directly - i2cdev will handle cleanup when the last device is removed.
 _EnD_oF_dEf_TeXt_;
     }; /* func-member */
     };
@@ -9197,7 +10178,7 @@ _EnD_oF_dEf_TeXt_;
 = "i2cdev"
 _EnD_oF_dEf_TeXt_;
       var-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      var-mem-desc-line = '39';
+      var-mem-desc-line = '43';
       var-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -9207,15 +10188,18 @@ _EnD_oF_dEf_TeXt_;
     }; /* var-member */
     var-member = {
       var-mem-kind = 'variable';
-      var-mem-id   = 'i2cdev_8c_1aa01f1f0b40d091b1369e72052b401901';
+      var-mem-id   = 'i2cdev_8c_1a7be82e7848c14d1ec9628a5b3a8f0bb4';
       var-mem-virt = normal;
       var-mem-prot = public;
       var-mem-type = <<_EnD_oF_dEf_TeXt_
 static i2c_port_state_t
 _EnD_oF_dEf_TeXt_;
-      var-mem-name = 'states';
+      var-mem-name = 'i2c_ports';
+      var-mem-initializer = <<_EnD_oF_dEf_TeXt_
+= { 0 }
+_EnD_oF_dEf_TeXt_;
       var-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      var-mem-desc-line = '47';
+      var-mem-desc-line = '65';
       var-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -9225,18 +10209,18 @@ _EnD_oF_dEf_TeXt_;
     }; /* var-member */
     var-member = {
       var-mem-kind = 'variable';
-      var-mem-id   = 'i2cdev_8c_1ac1ab3a177117fc701db300be817034e4';
+      var-mem-id   = 'i2cdev_8c_1a743d61dbdea3e465d671980ce2a47582';
       var-mem-virt = normal;
       var-mem-prot = public;
       var-mem-type = <<_EnD_oF_dEf_TeXt_
-static bool
+static i2c_dev_t *
 _EnD_oF_dEf_TeXt_;
-      var-mem-name = 'i2c_initialised';
+      var-mem-name = 'active_devices';
       var-mem-initializer = <<_EnD_oF_dEf_TeXt_
-= false
+= { { NULL } }
 _EnD_oF_dEf_TeXt_;
       var-mem-desc-file = '/github/workspace/src/i2cdev.c';
-      var-mem-desc-line = '48';
+      var-mem-desc-line = '66';
       var-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -9253,7 +10237,8 @@ _EnD_oF_dEf_TeXt_;
   file-documentation = <<_EnD_oF_dEf_TeXt_
 ESP-IDF I2C master thread-safe functions for communication with I2C slave
 
-Copyright (c) 2018 Ruslan V. Uss <unclerus@gmail.com>
+Copyright (C) 2018 Ruslan V. Uss <unclerus@gmail.com>
+Updated 2025 by quinkq to use newer ESP-IDF I2C master driver API
 
 MIT Licensed as described in the file LICENSE
 _EnD_oF_dEf_TeXt_;
@@ -9320,10 +10305,10 @@ _EnD_oF_dEf_TeXt_;
     enum = {
     enum-member = {
       enum-mem-kind = 'enum';
-      enum-mem-id   = 'led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55b';
+      enum-mem-id   = 'led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5';
       enum-mem-virt = normal;
       enum-mem-prot = public;
-      enum-mem-name = '@0';
+      enum-mem-name = '@2';
       enum-mem-enum = { enum-name = MAX7219_REG_DIGIT0; enum-value = '= 0x01'; };
       enum-mem-enum = { enum-name = MAX7219_REG_DECODE_MODE; enum-value = '= 0x09'; };
       enum-mem-enum = { enum-name = MAX7219_REG_INTENSITY; enum-value = '= 0x0A'; };
@@ -10342,7 +11327,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'bytes_len';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/lvgl_helpers.c';
-      func-mem-desc-line = '167';
+      func-mem-desc-line = '166';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -10378,7 +11363,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'buffer_len';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/lvgl_helpers.c';
-      func-mem-desc-line = '180';
+      func-mem-desc-line = '179';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 
 _EnD_oF_dEf_TeXt_;
@@ -11176,7 +12161,7 @@ void
 _EnD_oF_dEf_TeXt_;
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '54';
+      func-mem-desc-line = '53';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Initialise MPU-6050 (by sending the appropriate queued commands); 
 Refer this for more information: https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf.
@@ -11208,7 +12193,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '88';
+      func-mem-desc-line = '87';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Get the accelerometer raw values (Ax, Ay, Az) into an 8-bit array
 Note that these raw values are actually 16-bit, split into MSB (Byte) and LSB (Byte), sent one after the other.
@@ -11241,7 +12226,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'size';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '103';
+      func-mem-desc-line = '102';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Get the gyroscope raw values (Gx, Gy, Gz) into an 8-bit array
 Note that these raw values are actually 16-bit, split into MSB (Byte) and LSB (Byte), sent one after the other.
@@ -11274,7 +12259,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'buf_2';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '118';
+      func-mem-desc-line = '117';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Combine two 8-bit values to a 16-bit one
 Note that EVEN indices in the input buffer represent the MSB (Byte)
@@ -11318,7 +12303,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'acce_angle';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '128';
+      func-mem-desc-line = '127';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Compute the Euler angle (Pitch and Roll) from the accelerometer raw values
 Axes and Angles - X: Roll, Y: Pitch, Z: Yaw.
@@ -11370,7 +12355,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'gyro_angle';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '135';
+      func-mem-desc-line = '134';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Compute the Euler angle (Pitch and Roll) from the gyroscope raw values
 Axes and Angles - X: Roll, Y: Pitch, Z: Yaw
@@ -11406,7 +12391,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'gyro_raw_value';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '152';
+      func-mem-desc-line = '151';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 A wrapper for reading the 8-bit raw values from MPU and then combining them to their final form 
 i.e. 16-bit.
@@ -11451,7 +12436,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'mpu_offset';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '167';
+      func-mem-desc-line = '166';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Fuse the gyroscope and accelerometer angle in a complementary fashion
 More on this here: https://robotics.stackexchange.com/questions/10746/complimentary-filter-issues.
@@ -11497,7 +12482,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'gyro_offs';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '202';
+      func-mem-desc-line = '201';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Helper function for the function calibrate_mpu6050() to calculate the average of the raw values.
 _EnD_oF_dEf_TeXt_;
@@ -11519,7 +12504,7 @@ esp_err_t
 _EnD_oF_dEf_TeXt_;
       func-mem-name = 'calibrate_mpu6050';
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '232';
+      func-mem-desc-line = '231';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 Function to calculate the MPU offset for raw values.
 _EnD_oF_dEf_TeXt_;
@@ -11549,7 +12534,7 @@ _EnD_oF_dEf_TeXt_;
         func-mem-param-declname = 'mpu_offset';
       }; /*        func-mem-param--param */
       func-mem-desc-file = '/github/workspace/src/mpu6050.c';
-      func-mem-desc-line = '286';
+      func-mem-desc-line = '285';
       func-mem-briefdesc =    <<_EnD_oF_dEf_TeXt_
 The ultimate function (application ready); takes in the input raw values and initial conditions and gives out the complementary pitch and roll angles.
 _EnD_oF_dEf_TeXt_;

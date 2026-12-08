@@ -10,7 +10,7 @@
     <includes local="yes">esp_log.h</includes>
     <includes local="yes">esp_err.h</includes>
     <includes local="yes">freertos/FreeRTOS.h</includes>
-    <includes local="yes">driver/i2c.h</includes>
+    <includes local="yes">driver/i2c_master.h</includes>
     <includes local="yes">driver/gpio.h</includes>
     <includes local="yes">esp_timer.h</includes>
     <includes refid="pin__defs_8h" local="yes">pin_defs.h</includes>
@@ -53,7 +53,7 @@
         <label>driver/gpio.h</label>
       </node>
       <node id="10">
-        <label>driver/i2c.h</label>
+        <label>driver/i2c_master.h</label>
       </node>
       <node id="6">
         <label>esp_attr.h</label>
@@ -410,7 +410,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="83" column="11" bodyfile="src/mpu6050.c" bodystart="39" bodyend="51" declfile="include/mpu6050.h" declline="83" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="83" column="11" bodyfile="src/mpu6050.c" bodystart="39" bodyend="50" declfile="include/mpu6050.h" declline="83" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a044ec3e6d6e04c8c1624a2f89ac4d7ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -430,7 +430,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="92" column="11" bodyfile="src/mpu6050.c" bodystart="54" bodyend="85" declfile="include/mpu6050.h" declline="92" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="92" column="11" bodyfile="src/mpu6050.c" bodystart="53" bodyend="84" declfile="include/mpu6050.h" declline="92" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a37ca4429a23f8b7da14122cc381516b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -472,7 +472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="101" column="11" bodyfile="src/mpu6050.c" bodystart="88" bodyend="100" declfile="include/mpu6050.h" declline="101" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="101" column="11" bodyfile="src/mpu6050.c" bodystart="87" bodyend="99" declfile="include/mpu6050.h" declline="101" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a6a709a3acda468f8ec109f09a3148a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -514,7 +514,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="110" column="11" bodyfile="src/mpu6050.c" bodystart="103" bodyend="115" declfile="include/mpu6050.h" declline="110" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="110" column="11" bodyfile="src/mpu6050.c" bodystart="102" bodyend="114" declfile="include/mpu6050.h" declline="110" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1abb35efd200ff172bedad87a7ec590c7a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -554,7 +554,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="119" column="6" bodyfile="src/mpu6050.c" bodystart="118" bodyend="123" declfile="include/mpu6050.h" declline="119" declcolumn="6"/>
+        <location file="include/mpu6050.h" line="119" column="6" bodyfile="src/mpu6050.c" bodystart="117" bodyend="122" declfile="include/mpu6050.h" declline="119" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1aca3594a71e8ba8621f3968ee93cc457e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -618,7 +618,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="130" column="6" bodyfile="src/mpu6050.c" bodystart="128" bodyend="132" declfile="include/mpu6050.h" declline="130" declcolumn="6"/>
+        <location file="include/mpu6050.h" line="130" column="6" bodyfile="src/mpu6050.c" bodystart="127" bodyend="131" declfile="include/mpu6050.h" declline="130" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a4b805f4cb3c30a323969abe87414ea90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -694,7 +694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="142" column="6" bodyfile="src/mpu6050.c" bodystart="135" bodyend="150" declfile="include/mpu6050.h" declline="142" declcolumn="6"/>
+        <location file="include/mpu6050.h" line="142" column="6" bodyfile="src/mpu6050.c" bodystart="134" bodyend="149" declfile="include/mpu6050.h" declline="142" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a7d1dcecaa06dcaa7586e8802546ab65c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -736,7 +736,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="152" column="11" bodyfile="src/mpu6050.c" bodystart="152" bodyend="164" declfile="include/mpu6050.h" declline="152" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="152" column="11" bodyfile="src/mpu6050.c" bodystart="151" bodyend="163" declfile="include/mpu6050.h" declline="152" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a43b01d95c708717047b47d408a606323" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -800,7 +800,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="162" column="6" bodyfile="src/mpu6050.c" bodystart="167" bodyend="200" declfile="include/mpu6050.h" declline="162" declcolumn="6"/>
+        <location file="include/mpu6050.h" line="162" column="6" bodyfile="src/mpu6050.c" bodystart="166" bodyend="199" declfile="include/mpu6050.h" declline="162" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1a2103bceaa1a91be4c8bdbe49cbc22c34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -842,7 +842,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="171" column="11" bodyfile="src/mpu6050.c" bodystart="286" bodyend="302" declfile="include/mpu6050.h" declline="171" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="171" column="11" bodyfile="src/mpu6050.c" bodystart="285" bodyend="301" declfile="include/mpu6050.h" declline="171" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1afb2330f2330e6a13a16e271648954709" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -859,7 +859,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="177" column="11" bodyfile="src/mpu6050.c" bodystart="232" bodyend="283" declfile="include/mpu6050.h" declline="177" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="177" column="11" bodyfile="src/mpu6050.c" bodystart="231" bodyend="282" declfile="include/mpu6050.h" declline="177" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="mpu6050_8h_1aad4ab5073aa1052f269ac1327fc0b584" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -925,7 +925,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/mpu6050.h" line="187" column="11" bodyfile="src/mpu6050.c" bodystart="202" bodyend="229" declfile="include/mpu6050.h" declline="187" declcolumn="11"/>
+        <location file="include/mpu6050.h" line="187" column="11" bodyfile="src/mpu6050.c" bodystart="201" bodyend="228" declfile="include/mpu6050.h" declline="187" declcolumn="11"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
@@ -971,7 +971,7 @@
 <codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;esp_err.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;freertos/FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/i2c.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/i2c_master.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/gpio.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;esp_timer.h&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight></codeline>

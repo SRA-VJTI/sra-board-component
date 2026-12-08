@@ -20,6 +20,10 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
       </node>
       <node id="2">
         <label>led_matrix_font.h</label>
@@ -36,33 +40,33 @@
         <link refid="led__matrix__font_8c"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-      </node>
-      <node id="7">
-        <label>driver/spi_master.h</label>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
       <node id="9">
+        <label>driver/spi_master.h</label>
+      </node>
+      <node id="11">
         <label>esp_check.h</label>
       </node>
       <node id="4">
         <label>esp_err.h</label>
       </node>
-      <node id="10">
+      <node id="12">
         <label>esp_log.h</label>
       </node>
-      <node id="11">
+      <node id="7">
         <label>freertos/FreeRTOS.h</label>
       </node>
-      <node id="12">
+      <node id="8">
         <label>freertos/task.h</label>
       </node>
       <node id="6">
@@ -71,7 +75,7 @@
       <node id="3">
         <label>stdint.h</label>
       </node>
-      <node id="8">
+      <node id="10">
         <label>string.h</label>
       </node>
     </incdepgraph>

@@ -14,20 +14,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/i2cdev.c" line="42" column="23" bodyfile="src/i2cdev.c" bodystart="42" bodyend="-1"/>
+        <location file="src/i2cdev.c" line="57" column="23" bodyfile="src/i2cdev.c" bodystart="57" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structi2c__port__state__t_1a6fe22e2744e1a2bdaa4961e6a2e9f636" prot="public" static="no" mutable="no">
-        <type>i2c_config_t</type>
-        <definition>i2c_config_t i2c_port_state_t::config</definition>
+      <memberdef kind="variable" id="structi2c__port__state__t_1ade26cce6e36c1a8eac4c0b718ff7c7a0" prot="public" static="no" mutable="no">
+        <type>i2c_master_bus_handle_t</type>
+        <definition>i2c_master_bus_handle_t i2c_port_state_t::bus_handle</definition>
         <argsstring></argsstring>
-        <name>config</name>
+        <name>bus_handle</name>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/i2cdev.c" line="43" column="18" bodyfile="src/i2cdev.c" bodystart="43" bodyend="-1"/>
+        <location file="src/i2cdev.c" line="58" column="29" bodyfile="src/i2cdev.c" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structi2c__port__state__t_1a0dd2940bf6483b8a20a1e3841bfcacaa" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -40,18 +40,60 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/i2cdev.c" line="44" column="10" bodyfile="src/i2cdev.c" bodystart="44" bodyend="-1"/>
+        <location file="src/i2cdev.c" line="59" column="10" bodyfile="src/i2cdev.c" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structi2c__port__state__t_1ad0d9bc33ad5cf0dacf7c58e2f357249f" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t i2c_port_state_t::ref_count</definition>
+        <argsstring></argsstring>
+        <name>ref_count</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/i2cdev.c" line="60" column="14" bodyfile="src/i2cdev.c" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structi2c__port__state__t_1a3747b6f9437574ceb73a92e0390a6ba0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int i2c_port_state_t::sda_pin_current</definition>
+        <argsstring></argsstring>
+        <name>sda_pin_current</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/i2cdev.c" line="61" column="9" bodyfile="src/i2cdev.c" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structi2c__port__state__t_1a3a5bde50371c96ab31d579a8c9946d3c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int i2c_port_state_t::scl_pin_current</definition>
+        <argsstring></argsstring>
+        <name>scl_pin_current</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/i2cdev.c" line="62" column="9" bodyfile="src/i2cdev.c" bodystart="62" bodyend="-1"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="src/i2cdev.c" line="41" column="1" bodyfile="src/i2cdev.c" bodystart="41" bodyend="45"/>
+    <location file="src/i2cdev.c" line="55" column="1" bodyfile="src/i2cdev.c" bodystart="56" bodyend="63"/>
     <listofallmembers>
-      <member refid="structi2c__port__state__t_1a6fe22e2744e1a2bdaa4961e6a2e9f636" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>config</name></member>
+      <member refid="structi2c__port__state__t_1ade26cce6e36c1a8eac4c0b718ff7c7a0" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>bus_handle</name></member>
       <member refid="structi2c__port__state__t_1a0dd2940bf6483b8a20a1e3841bfcacaa" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>installed</name></member>
       <member refid="structi2c__port__state__t_1a582e30d333c6600a22bde03dd83405ab" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>lock</name></member>
+      <member refid="structi2c__port__state__t_1ad0d9bc33ad5cf0dacf7c58e2f357249f" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>ref_count</name></member>
+      <member refid="structi2c__port__state__t_1a3a5bde50371c96ab31d579a8c9946d3c" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>scl_pin_current</name></member>
+      <member refid="structi2c__port__state__t_1a3747b6f9437574ceb73a92e0390a6ba0" prot="public" virt="non-virtual"><scope>i2c_port_state_t</scope><name>sda_pin_current</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

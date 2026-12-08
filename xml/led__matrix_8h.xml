@@ -5,6 +5,8 @@
     <includes local="no">stdbool.h</includes>
     <includes local="no">stdint.h</includes>
     <includes local="yes">esp_err.h</includes>
+    <includes local="yes">freertos/FreeRTOS.h</includes>
+    <includes local="yes">freertos/task.h</includes>
     <includes local="yes">driver/spi_master.h</includes>
     <includedby refid="led__matrix__font_8h" local="yes">include/led_matrix_font.h</includedby>
     <includedby refid="sra__board_8h" local="yes">include/sra_board.h</includedby>
@@ -21,12 +23,22 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
-      <node id="5">
+      <node id="7">
         <label>driver/spi_master.h</label>
       </node>
       <node id="4">
         <label>esp_err.h</label>
+      </node>
+      <node id="5">
+        <label>freertos/FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>freertos/task.h</label>
       </node>
       <node id="2">
         <label>stdbool.h</label>
@@ -78,7 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="35" column="9" bodyfile="include/led_matrix.h" bodystart="35" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="37" column="9" bodyfile="include/led_matrix.h" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" prot="public" static="no">
         <name>LED_MATRIX_HEIGHT</name>
@@ -89,7 +101,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="36" column="9" bodyfile="include/led_matrix.h" bodystart="36" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="38" column="9" bodyfile="include/led_matrix.h" bodystart="38" bodyend="-1"/>
       </memberdef>
       </sectiondef>
       <sectiondef kind="func">
@@ -109,7 +121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="56" column="11" bodyfile="src/led_matrix.c" bodystart="128" bodyend="190" declfile="include/led_matrix.h" declline="56" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="58" column="11" bodyfile="src/led_matrix.c" bodystart="128" bodyend="190" declfile="include/led_matrix.h" declline="58" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1a7b2c90f75e918bf3634b4b4e15849aed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -139,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="59" column="11" bodyfile="src/led_matrix.c" bodystart="192" bodyend="206" declfile="include/led_matrix.h" declline="59" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="61" column="11" bodyfile="src/led_matrix.c" bodystart="192" bodyend="206" declfile="include/led_matrix.h" declline="61" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1ad56d1e666bb005eef550257b6d72d13d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -165,7 +177,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="63" column="11" bodyfile="src/led_matrix.c" bodystart="208" bodyend="217" declfile="include/led_matrix.h" declline="63" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="65" column="11" bodyfile="src/led_matrix.c" bodystart="208" bodyend="217" declfile="include/led_matrix.h" declline="65" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1a6a23a40853ca37ef6908f2c90d3b64ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -188,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="67" column="11" bodyfile="src/led_matrix.c" bodystart="219" bodyend="227" declfile="include/led_matrix.h" declline="67" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="69" column="11" bodyfile="src/led_matrix.c" bodystart="219" bodyend="227" declfile="include/led_matrix.h" declline="69" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1a6f4ad0f5d0ec643436837b2d93bdc7ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -206,7 +218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="71" column="11" bodyfile="src/led_matrix.c" bodystart="229" bodyend="241" declfile="include/led_matrix.h" declline="71" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="73" column="11" bodyfile="src/led_matrix.c" bodystart="229" bodyend="241" declfile="include/led_matrix.h" declline="73" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1a2d99e4bbc7fd3e490deae23c7750fe84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -224,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="74" column="11" bodyfile="src/led_matrix.c" bodystart="243" bodyend="249" declfile="include/led_matrix.h" declline="74" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="76" column="11" bodyfile="src/led_matrix.c" bodystart="243" bodyend="249" declfile="include/led_matrix.h" declline="76" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1ae92c6b7eea687bda832b852ed9ce477e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -246,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="77" column="11" bodyfile="src/led_matrix.c" bodystart="251" bodyend="263" declfile="include/led_matrix.h" declline="77" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="79" column="11" bodyfile="src/led_matrix.c" bodystart="251" bodyend="263" declfile="include/led_matrix.h" declline="79" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1af8243137c2247e63d5f83714eaee405a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -268,7 +280,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="81" column="11" bodyfile="src/led_matrix.c" bodystart="265" bodyend="270" declfile="include/led_matrix.h" declline="81" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="83" column="11" bodyfile="src/led_matrix.c" bodystart="265" bodyend="270" declfile="include/led_matrix.h" declline="83" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="led__matrix_8h_1a84de22b2c378c23354c7bc0e0b8590b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>esp_err_t</type>
@@ -286,7 +298,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="85" column="11" bodyfile="src/led_matrix.c" bodystart="272" bodyend="288" declfile="include/led_matrix.h" declline="85" declcolumn="11"/>
+        <location file="include/led_matrix.h" line="87" column="11" bodyfile="src/led_matrix.c" bodystart="272" bodyend="288" declfile="include/led_matrix.h" declline="87" declcolumn="11"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
@@ -326,42 +338,44 @@
 <codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;esp_err.h&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/spi_master.h&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35" refid="led__matrix_8h_1a99d69ec2e7c1f8abba1c35cb38394273" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LED_MATRIX_WIDTH<sp/><sp/>8</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="36" refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LED_MATRIX_HEIGHT<sp/>8</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48" refid="structled__matrix__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="49" refid="structled__matrix__t_1ac15d548e6f2765079625aef9cad8c22d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>framebuffer[<ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>];</highlight></codeline>
-<codeline lineno="50" refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" kindref="member">configured_brightness</ref>;</highlight></codeline>
-<codeline lineno="51" refid="structled__matrix__t_1a27d3744aa480cba16f784507e139c5d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_device_handle_t<sp/><ref refid="structled__matrix__t_1a27d3744aa480cba16f784507e139c5d6" kindref="member">spi_device</ref>;</highlight></codeline>
-<codeline lineno="52" refid="structled__matrix__t_1a21416dc77edd557210b8fdd6a5d1c08b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t_1a21416dc77edd557210b8fdd6a5d1c08b" kindref="member">initialized</ref>;</highlight></codeline>
-<codeline lineno="53"><highlight class="normal">}<sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref>;</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a2275d9aa658bd88094e40191cec130c6" kindref="member">led_matrix_init</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="59"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a7b2c90f75e918bf3634b4b4e15849aed" kindref="member">led_matrix_set_pixel</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>x,<sp/>uint8_t<sp/>y,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>on);</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="63"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1ad56d1e666bb005eef550257b6d72d13d" kindref="member">led_matrix_set_row</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>row,<sp/>uint8_t<sp/>pixels);</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"></highlight></codeline>
-<codeline lineno="67"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a6a23a40853ca37ef6908f2c90d3b64ad" kindref="member">led_matrix_draw_bitmap</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>rows[<ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>]);</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a6f4ad0f5d0ec643436837b2d93bdc7ad" kindref="member">led_matrix_show</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"></highlight></codeline>
-<codeline lineno="74"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a2d99e4bbc7fd3e490deae23c7750fe84" kindref="member">led_matrix_clear</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1ae92c6b7eea687bda832b852ed9ce477e" kindref="member">led_matrix_set_brightness</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>brightness);</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1af8243137c2247e63d5f83714eaee405a" kindref="member">led_matrix_set_enabled</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enabled);</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="85"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a84de22b2c378c23354c7bc0e0b8590b0" kindref="member">led_matrix_deinit</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"></highlight></codeline>
-<codeline lineno="87"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>LED_MATRIX_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;freertos/FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;freertos/task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;driver/spi_master.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="led__matrix_8h_1a99d69ec2e7c1f8abba1c35cb38394273" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LED_MATRIX_WIDTH<sp/><sp/>8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LED_MATRIX_HEIGHT<sp/>8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="structled__matrix__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="51" refid="structled__matrix__t_1ac15d548e6f2765079625aef9cad8c22d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>framebuffer[<ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>];</highlight></codeline>
+<codeline lineno="52" refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" kindref="member">configured_brightness</ref>;</highlight></codeline>
+<codeline lineno="53" refid="structled__matrix__t_1a27d3744aa480cba16f784507e139c5d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_device_handle_t<sp/><ref refid="structled__matrix__t_1a27d3744aa480cba16f784507e139c5d6" kindref="member">spi_device</ref>;</highlight></codeline>
+<codeline lineno="54" refid="structled__matrix__t_1a21416dc77edd557210b8fdd6a5d1c08b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t_1a21416dc77edd557210b8fdd6a5d1c08b" kindref="member">initialized</ref>;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}<sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a2275d9aa658bd88094e40191cec130c6" kindref="member">led_matrix_init</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a7b2c90f75e918bf3634b4b4e15849aed" kindref="member">led_matrix_set_pixel</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>x,<sp/>uint8_t<sp/>y,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>on);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1ad56d1e666bb005eef550257b6d72d13d" kindref="member">led_matrix_set_row</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>row,<sp/>uint8_t<sp/>pixels);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a6a23a40853ca37ef6908f2c90d3b64ad" kindref="member">led_matrix_draw_bitmap</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>rows[<ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>]);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a6f4ad0f5d0ec643436837b2d93bdc7ad" kindref="member">led_matrix_show</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a2d99e4bbc7fd3e490deae23c7750fe84" kindref="member">led_matrix_clear</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1ae92c6b7eea687bda832b852ed9ce477e" kindref="member">led_matrix_set_brightness</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>brightness);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1af8243137c2247e63d5f83714eaee405a" kindref="member">led_matrix_set_enabled</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix,</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enabled);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8h_1a84de22b2c378c23354c7bc0e0b8590b0" kindref="member">led_matrix_deinit</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>LED_MATRIX_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
     </programlisting>
     <location file="include/led_matrix.h"/>
   </compounddef>

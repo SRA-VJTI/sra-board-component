@@ -20,8 +20,12 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
-      <node id="10">
+      <node id="12">
         <label>pin_defs.h</label>
         <link refid="pin__defs_8h"/>
       </node>
@@ -30,28 +34,34 @@
         <link refid="led__matrix_8c"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
       </node>
-      <node id="8">
+      <node id="10">
         <label>driver/gpio.h</label>
       </node>
-      <node id="6">
+      <node id="8">
         <label>driver/spi_master.h</label>
       </node>
-      <node id="9">
+      <node id="11">
         <label>esp_check.h</label>
       </node>
       <node id="5">
         <label>esp_err.h</label>
+      </node>
+      <node id="6">
+        <label>freertos/FreeRTOS.h</label>
+      </node>
+      <node id="7">
+        <label>freertos/task.h</label>
       </node>
       <node id="3">
         <label>stdbool.h</label>
@@ -59,7 +69,7 @@
       <node id="4">
         <label>stdint.h</label>
       </node>
-      <node id="7">
+      <node id="9">
         <label>string.h</label>
       </node>
     </incdepgraph>
@@ -99,10 +109,10 @@
       </memberdef>
       </sectiondef>
       <sectiondef kind="enum">
-      <memberdef kind="enum" id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55b" prot="public" static="no" strong="no">
+      <memberdef kind="enum" id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5" prot="public" static="no" strong="no">
         <type></type>
-        <name>@0</name>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba7b67b5c9623e4d183e3a7f01b1513924" prot="public">
+        <name>@2</name>
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a7b67b5c9623e4d183e3a7f01b1513924" prot="public">
           <name>MAX7219_REG_DIGIT0</name>
           <initializer>= 0x01</initializer>
           <briefdescription>
@@ -110,7 +120,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baa717b134c1514f0ce155b72ca432eaec" prot="public">
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5aa717b134c1514f0ce155b72ca432eaec" prot="public">
           <name>MAX7219_REG_DECODE_MODE</name>
           <initializer>= 0x09</initializer>
           <briefdescription>
@@ -118,7 +128,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baf0e5baeec01f2c7baa4e88b2601de130" prot="public">
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5af0e5baeec01f2c7baa4e88b2601de130" prot="public">
           <name>MAX7219_REG_INTENSITY</name>
           <initializer>= 0x0A</initializer>
           <briefdescription>
@@ -126,7 +136,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba161c773a42510bf3abe4d7c0315d1588" prot="public">
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a161c773a42510bf3abe4d7c0315d1588" prot="public">
           <name>MAX7219_REG_SCAN_LIMIT</name>
           <initializer>= 0x0B</initializer>
           <briefdescription>
@@ -134,7 +144,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba99023233dda7de011a155f004ba8c469" prot="public">
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a99023233dda7de011a155f004ba8c469" prot="public">
           <name>MAX7219_REG_SHUTDOWN</name>
           <initializer>= 0x0C</initializer>
           <briefdescription>
@@ -142,7 +152,7 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba982c3b9facbf2deb242bc7139c1450d1" prot="public">
+        <enumvalue id="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a982c3b9facbf2deb242bc7139c1450d1" prot="public">
           <name>MAX7219_REG_DISPLAY_TEST</name>
           <initializer>= 0x0F</initializer>
           <briefdescription>
@@ -512,12 +522,12 @@
 <codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;led_matrix&quot;</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"></highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>=<sp/>0x01,</highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baa717b134c1514f0ce155b72ca432eaec" kindref="member">MAX7219_REG_DECODE_MODE</ref><sp/>=<sp/>0x09,</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baf0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref><sp/>=<sp/>0x0A,</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba161c773a42510bf3abe4d7c0315d1588" kindref="member">MAX7219_REG_SCAN_LIMIT</ref><sp/>=<sp/>0x0B,</highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref><sp/>=<sp/>0x0C,</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba982c3b9facbf2deb242bc7139c1450d1" kindref="member">MAX7219_REG_DISPLAY_TEST</ref><sp/>=<sp/>0x0F,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>=<sp/>0x01,</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5aa717b134c1514f0ce155b72ca432eaec" kindref="member">MAX7219_REG_DECODE_MODE</ref><sp/>=<sp/>0x09,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5af0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref><sp/>=<sp/>0x0A,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a161c773a42510bf3abe4d7c0315d1588" kindref="member">MAX7219_REG_SCAN_LIMIT</ref><sp/>=<sp/>0x0B,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref><sp/>=<sp/>0x0C,</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a982c3b9facbf2deb242bc7139c1450d1" kindref="member">MAX7219_REG_DISPLAY_TEST</ref><sp/>=<sp/>0x0F,</highlight></codeline>
 <codeline lineno="43"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="44"><highlight class="normal"></highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LED_MATRIX_SPI_HOST<sp/>SPI2_HOST</highlight><highlight class="normal"></highlight></codeline>
@@ -575,19 +585,19 @@
 <codeline lineno="97"><highlight class="normal"></highlight></codeline>
 <codeline lineno="98"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>esp_err_t<sp/>initialize_display(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix)</highlight></codeline>
 <codeline lineno="99"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba982c3b9facbf2deb242bc7139c1450d1" kindref="member">MAX7219_REG_DISPLAY_TEST</ref>,<sp/>0x00),</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a982c3b9facbf2deb242bc7139c1450d1" kindref="member">MAX7219_REG_DISPLAY_TEST</ref>,<sp/>0x00),</highlight></codeline>
 <codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>disable<sp/>display<sp/>test<sp/>mode&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba161c773a42510bf3abe4d7c0315d1588" kindref="member">MAX7219_REG_SCAN_LIMIT</ref>,<sp/>0x07),</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a161c773a42510bf3abe4d7c0315d1588" kindref="member">MAX7219_REG_SCAN_LIMIT</ref>,<sp/>0x07),</highlight></codeline>
 <codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>configure<sp/>scan<sp/>limit&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baa717b134c1514f0ce155b72ca432eaec" kindref="member">MAX7219_REG_DECODE_MODE</ref>,<sp/>0x00),</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5aa717b134c1514f0ce155b72ca432eaec" kindref="member">MAX7219_REG_DECODE_MODE</ref>,<sp/>0x00),</highlight></codeline>
 <codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>disable<sp/>BCD<sp/>decoding&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baf0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref>,</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5af0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref>,</highlight></codeline>
 <codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>matrix-&gt;<ref refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" kindref="member">configured_brightness</ref>),</highlight></codeline>
 <codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>configure<sp/>brightness&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref>,<sp/>0x01),</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref>,<sp/>0x01),</highlight></codeline>
 <codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>enable<sp/>display<sp/>scanning&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(uint8_t<sp/>row<sp/>=<sp/>0;<sp/>row<sp/>&lt;<sp/><ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>;<sp/>++row)<sp/>{</highlight></codeline>
-<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>+<sp/>row,<sp/>0x00),</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>+<sp/>row,<sp/>0x00),</highlight></codeline>
 <codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>clear<sp/>display<sp/>row&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ESP_OK;</highlight></codeline>
@@ -711,7 +721,7 @@
 <codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>board_rows[<ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>];</highlight></codeline>
 <codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/>logical_to_board_rows(matrix-&gt;<ref refid="structled__matrix__t_1ac15d548e6f2765079625aef9cad8c22d" kindref="member">framebuffer</ref>,<sp/>board_rows);</highlight></codeline>
 <codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(uint8_t<sp/>row<sp/>=<sp/>0;<sp/>row<sp/>&lt;<sp/><ref refid="led__matrix_8h_1ad73833b88ed8a6f698beb0d47f974a67" kindref="member">LED_MATRIX_HEIGHT</ref>;<sp/>++row)<sp/>{</highlight></codeline>
-<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>+<sp/>row,</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a7b67b5c9623e4d183e3a7f01b1513924" kindref="member">MAX7219_REG_DIGIT0</ref><sp/>+<sp/>row,</highlight></codeline>
 <codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>board_rows[row]),</highlight></codeline>
 <codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>update<sp/>display<sp/>row&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -733,7 +743,7 @@
 <codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_FALSE(brightness<sp/>&lt;=<sp/>0x0F,<sp/>ESP_ERR_INVALID_ARG,</highlight></codeline>
 <codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Brightness<sp/>must<sp/>be<sp/>between<sp/>0<sp/>and<sp/>15&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="257"><highlight class="normal"></highlight></codeline>
-<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/>esp_err_t<sp/>result<sp/>=<sp/>write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baf0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref>,<sp/>brightness);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/>esp_err_t<sp/>result<sp/>=<sp/>write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5af0e5baeec01f2c7baa4e88b2601de130" kindref="member">MAX7219_REG_INTENSITY</ref>,<sp/>brightness);</highlight></codeline>
 <codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(result<sp/>==<sp/>ESP_OK)<sp/>{</highlight></codeline>
 <codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>matrix-&gt;<ref refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" kindref="member">configured_brightness</ref><sp/>=<sp/>brightness;</highlight></codeline>
 <codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -744,7 +754,7 @@
 <codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enabled)</highlight></codeline>
 <codeline lineno="267"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>ESP_RETURN_ON_ERROR(check_initialized(matrix),<sp/><ref refid="lvgl__helpers_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Matrix<sp/>is<sp/>unavailable&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>write_register(matrix,<sp/><ref refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref>,<sp/>enabled<sp/>?<sp/>0x01<sp/>:<sp/>0x00);</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>write_register(matrix,<sp/><ref refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a99023233dda7de011a155f004ba8c469" kindref="member">MAX7219_REG_SHUTDOWN</ref>,<sp/>enabled<sp/>?<sp/>0x01<sp/>:<sp/>0x00);</highlight></codeline>
 <codeline lineno="270"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="271"><highlight class="normal"></highlight></codeline>
 <codeline lineno="272"><highlight class="normal">esp_err_t<sp/><ref refid="led__matrix_8c_1a84de22b2c378c23354c7bc0e0b8590b0" kindref="member">led_matrix_deinit</ref>(<ref refid="structled__matrix__t" kindref="compound">led_matrix_t</ref><sp/>*matrix)</highlight></codeline>

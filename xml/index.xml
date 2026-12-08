@@ -7,15 +7,29 @@
   </compound>
   <compound refid="structi2c__dev__t" kind="struct"><name>i2c_dev_t</name>
     <member refid="structi2c__dev__t_1a4b469f10acfaf5675d77fbe218c2ebe2" kind="variable"><name>port</name></member>
-    <member refid="structi2c__dev__t_1ab070791328671f783f9d6d45af3c4c24" kind="variable"><name>cfg</name></member>
-    <member refid="structi2c__dev__t_1a84ad7180602cb8e36b38c29e5b1c86c6" kind="variable"><name>addr</name></member>
+    <member refid="structi2c__dev__t_1af44d3dbfa7d290bf0367e16849e3f2b0" kind="variable"><name>addr</name></member>
+    <member refid="structi2c__dev__t_1a8385e4af92ae0956c03ed0a325a743f2" kind="variable"><name>addr_bit_len</name></member>
     <member refid="structi2c__dev__t_1afb073a307ab7fb8817fb967107a958cd" kind="variable"><name>mutex</name></member>
+    <member refid="structi2c__dev__t_1a79dc70c8a89c02ed43c70fc53c5a686a" kind="variable"><name>dev_handle</name></member>
+    <member refid="structi2c__dev__t_1a09cc36373d3126a446a5d3e747d78402" kind="variable"><name>sda_pin</name></member>
+    <member refid="structi2c__dev__t_1ad4ee2037507aa7c162b87cbc166ed108" kind="variable"><name>scl_pin</name></member>
     <member refid="structi2c__dev__t_1ad177c30687f89873cc6a6437f08f7fe0" kind="variable"><name>timeout_ticks</name></member>
+    <member refid="structi2c__dev__t_1a0acdaf59ec405e2f34129b4e62e7dc9b" kind="variable"><name>sda_io_num</name></member>
+    <member refid="structi2c__dev__t_1a621e22077a1d8083a289e1f2b510c383" kind="variable"><name>scl_io_num</name></member>
+    <member refid="structi2c__dev__t_1a58e9a82ddbe9112439a4631333dd72ea" kind="variable"><name>sda_pullup_en</name></member>
+    <member refid="structi2c__dev__t_1a153b1e77610012ea9f7ece0e75981a39" kind="variable"><name>scl_pullup_en</name></member>
+    <member refid="structi2c__dev__t_1a4833a59da99ccf0e192f9359143e4e1c" kind="variable"><name>clk_flags</name></member>
+    <member refid="structi2c__dev__t_1a24ca69a26a222c62e1310bce0bab58a1" kind="variable"><name>clk_speed</name></member>
+    <member refid="structi2c__dev__t_1af6c5b74202d9d3e1d89a9b695fd63c9e" kind="variable"><name>master</name></member>
+    <member refid="structi2c__dev__t_1a5c7ef6c5461848bfee38352967f70d9f" kind="variable"><name>cfg</name></member>
   </compound>
   <compound refid="structi2c__port__state__t" kind="struct"><name>i2c_port_state_t</name>
     <member refid="structi2c__port__state__t_1a582e30d333c6600a22bde03dd83405ab" kind="variable"><name>lock</name></member>
-    <member refid="structi2c__port__state__t_1a6fe22e2744e1a2bdaa4961e6a2e9f636" kind="variable"><name>config</name></member>
+    <member refid="structi2c__port__state__t_1ade26cce6e36c1a8eac4c0b718ff7c7a0" kind="variable"><name>bus_handle</name></member>
     <member refid="structi2c__port__state__t_1a0dd2940bf6483b8a20a1e3841bfcacaa" kind="variable"><name>installed</name></member>
+    <member refid="structi2c__port__state__t_1ad0d9bc33ad5cf0dacf7c58e2f357249f" kind="variable"><name>ref_count</name></member>
+    <member refid="structi2c__port__state__t_1a3747b6f9437574ceb73a92e0390a6ba0" kind="variable"><name>sda_pin_current</name></member>
+    <member refid="structi2c__port__state__t_1a3a5bde50371c96ab31d579a8c9946d3c" kind="variable"><name>scl_pin_current</name></member>
   </compound>
   <compound refid="structled__matrix__t" kind="struct"><name>led_matrix_t</name>
     <member refid="structled__matrix__t_1ac15d548e6f2765079625aef9cad8c22d" kind="variable"><name>framebuffer</name></member>
@@ -83,21 +97,33 @@
   </compound>
   <compound refid="i2cdev_8h" kind="file"><name>i2cdev.h</name>
     <member refid="group__i2cdev_1gae91711762e6cea5ce9f67a93b3dd3e59" kind="define"><name>I2CDEV_MAX_STRETCH_TIME</name></member>
+    <member refid="group__i2cdev_1ga8fd3093ff0259fa92d5addd7655b9b28" kind="define"><name>CONFIG_I2CDEV_TIMEOUT</name></member>
+    <member refid="group__i2cdev_1ga5b9fb6be804c27f19d312fc6afa25f9b" kind="define"><name>CONFIG_I2CDEV_NOLOCK</name></member>
+    <member refid="group__i2cdev_1ga2abd2501d73035d739e0aabd2e5febee" kind="define"><name>CONFIG_I2CDEV_MAX_DEVICES_PER_PORT</name></member>
+    <member refid="group__i2cdev_1ga73f729075b4e8582cf8dd9bc1b75f056" kind="define"><name>CONFIG_I2CDEV_DEFAULT_SDA_PIN</name></member>
+    <member refid="group__i2cdev_1gafb559472ff3a734a8d4baaaff305f91a" kind="define"><name>CONFIG_I2CDEV_DEFAULT_SCL_PIN</name></member>
+    <member refid="group__i2cdev_1ga7b29a745c20872ac8ec4f6c12522a1f4" kind="define"><name>CONFIG_FREERTOS_HZ</name></member>
+    <member refid="group__i2cdev_1gafad1dfc6d0a194c1e84906db33deb806" kind="define"><name>CONFIG_LOG_MAXIMUM_LEVEL</name></member>
     <member refid="group__i2cdev_1ga097ee23eb474674923704d81d376e646" kind="define"><name>I2C_DEV_TAKE_MUTEX</name></member>
     <member refid="group__i2cdev_1ga9d3fa5a5f0df1ad3e45350da5d647a22" kind="define"><name>I2C_DEV_GIVE_MUTEX</name></member>
     <member refid="group__i2cdev_1gaeb71e2a5bb188971fa26aa14da35fad7" kind="define"><name>I2C_DEV_CHECK</name></member>
     <member refid="group__i2cdev_1ga3522d16d02065700aaa099fc1b5aa9cd" kind="define"><name>I2C_DEV_CHECK_LOGE</name></member>
-    <member refid="group__i2cdev_1gafc659d089f5608a17e8650e59a7e26fc" kind="variable"><name>mutex</name></member>
-    <member refid="group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b" kind="function"><name>i2cdev_init</name></member>
-    <member refid="group__i2cdev_1ga320d9f51aab144397f75448801aa85e4" kind="function"><name>i2cdev_done</name></member>
+    <member refid="group__i2cdev_1ga4ce8352d119fb1c8a4f6e61d7a1f94ad" kind="enum"><name>i2c_dev_type_t</name></member>
+    <member refid="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada6d72ed6999ed0666c9119118f4febce2" kind="enumvalue"><name>I2C_DEV_WRITE</name></member>
+    <member refid="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada4fb6aad7884796673e5769379da58a63" kind="enumvalue"><name>I2C_DEV_READ</name></member>
+    <member refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kind="function"><name>i2cdev_init</name></member>
+    <member refid="group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df" kind="function"><name>i2cdev_done</name></member>
     <member refid="group__i2cdev_1ga1c3a8d47ff8f1c985d6e1d98d668eb3d" kind="function"><name>i2c_dev_create_mutex</name></member>
     <member refid="group__i2cdev_1ga1e9101fef8e50349d63157e0e01ced0f" kind="function"><name>i2c_dev_delete_mutex</name></member>
     <member refid="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" kind="function"><name>i2c_dev_take_mutex</name></member>
     <member refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kind="function"><name>i2c_dev_give_mutex</name></member>
+    <member refid="group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe" kind="function"><name>i2c_dev_check_present</name></member>
+    <member refid="group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8" kind="function"><name>i2c_dev_probe</name></member>
     <member refid="group__i2cdev_1ga9785ee992dab84bea0d7be83bb6e17fc" kind="function"><name>i2c_dev_read</name></member>
     <member refid="group__i2cdev_1ga22856483acc1f539d29e07876fc0418a" kind="function"><name>i2c_dev_write</name></member>
-    <member refid="group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc" kind="function"><name>i2c_dev_read_reg</name></member>
-    <member refid="group__i2cdev_1gad9827abf64603201a084148c0de097ec" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7" kind="function"><name>i2c_dev_read_reg</name></member>
+    <member refid="group__i2cdev_1gab72e4e3d7ace047c729b83329c673030" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2" kind="function"><name>i2cdev_get_shared_handle</name></member>
   </compound>
   <compound refid="led__matrix_8h" kind="file"><name>led_matrix.h</name>
     <member refid="led__matrix_8h_1a99d69ec2e7c1f8abba1c35cb38394273" kind="define"><name>LED_MATRIX_WIDTH</name></member>
@@ -453,35 +479,46 @@
     <member refid="adc_8c_1a6535e5936468e64673af814623694d98" kind="function"><name>read_adc</name></member>
   </compound>
   <compound refid="i2cdev_8c" kind="file"><name>i2cdev.c</name>
-    <member refid="i2cdev_8c_1a423c4afe004688f73eebf7426cbfb9eb" kind="define"><name>SEMAPHORE_TAKE</name></member>
-    <member refid="i2cdev_8c_1a28a94ff9b7ccdbfec8e18e66ba103c16" kind="define"><name>SEMAPHORE_GIVE</name></member>
+    <member refid="i2cdev_8c_1a99ad7e736c5c3f82391eb4c772f359b3" kind="define"><name>I2C_ADDR_BIT_LEN_10</name></member>
+    <member refid="i2cdev_8c_1ae38f4aed31c0babd5a79695ac22e76e2" kind="define"><name>I2C_DEFAULT_FREQ_HZ</name></member>
+    <member refid="i2cdev_8c_1a49b77ffeb4c9adc2d7f2b0902fed743e" kind="define"><name>I2C_MAX_RETRIES</name></member>
+    <member refid="i2cdev_8c_1a12157abd16b09ebaafb1d00646e25f01" kind="define"><name>I2C_RETRY_BASE_DELAY_MS</name></member>
+    <member refid="i2cdev_8c_1a31817066d79dfd46a35241ae6a164e33" kind="define"><name>I2CDEV_MAX_STACK_ALLOC_SIZE</name></member>
     <member refid="i2cdev_8c_1a5a85b9c772bbeb480b209a3e6ea92b4c" kind="variable"><name>TAG</name></member>
-    <member refid="i2cdev_8c_1aa01f1f0b40d091b1369e72052b401901" kind="variable"><name>states</name></member>
-    <member refid="i2cdev_8c_1ac1ab3a177117fc701db300be817034e4" kind="variable"><name>i2c_initialised</name></member>
-    <member refid="group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b" kind="function"><name>i2cdev_init</name></member>
-    <member refid="group__i2cdev_1ga320d9f51aab144397f75448801aa85e4" kind="function"><name>i2cdev_done</name></member>
+    <member refid="i2cdev_8c_1a7be82e7848c14d1ec9628a5b3a8f0bb4" kind="variable"><name>i2c_ports</name></member>
+    <member refid="i2cdev_8c_1a743d61dbdea3e465d671980ce2a47582" kind="variable"><name>active_devices</name></member>
+    <member refid="i2cdev_8c_1a58a1bf9e1cd2fc3223d523632afd9a74" kind="function"><name>register_device</name></member>
+    <member refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kind="function"><name>i2cdev_init</name></member>
     <member refid="group__i2cdev_1ga1c3a8d47ff8f1c985d6e1d98d668eb3d" kind="function"><name>i2c_dev_create_mutex</name></member>
     <member refid="group__i2cdev_1ga1e9101fef8e50349d63157e0e01ced0f" kind="function"><name>i2c_dev_delete_mutex</name></member>
     <member refid="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" kind="function"><name>i2c_dev_take_mutex</name></member>
     <member refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kind="function"><name>i2c_dev_give_mutex</name></member>
-    <member refid="i2cdev_8c_1accdfe988e64b1dffe901311f4b29ef21" kind="function"><name>cfg_equal</name></member>
-    <member refid="i2cdev_8c_1a0bccfd5a864d6d9d7197794c35b2c08c" kind="function"><name>i2c_setup_port</name></member>
+    <member refid="i2cdev_8c_1abad87939172319fcb57a91a97a09336c" kind="function"><name>i2c_setup_port</name></member>
+    <member refid="i2cdev_8c_1af0b400b66caf53c8424a413fc4c8fea2" kind="function"><name>i2c_setup_device</name></member>
+    <member refid="i2cdev_8c_1a061833fed40757b12b4c800026caa115" kind="function"><name>i2c_do_operation_with_retry</name></member>
+    <member refid="i2cdev_8c_1a5d94a8234e1e2f59de38f4dfebce786e" kind="function"><name>i2c_master_transmit_wrapper</name></member>
+    <member refid="i2cdev_8c_1a27b8b513279d2f846dc8298275308380" kind="function"><name>i2c_master_receive_wrapper</name></member>
+    <member refid="i2cdev_8c_1a259ab9bf69b516d408f971b6ddbfa3e1" kind="function"><name>i2c_master_transmit_receive_wrapper</name></member>
     <member refid="group__i2cdev_1ga9785ee992dab84bea0d7be83bb6e17fc" kind="function"><name>i2c_dev_read</name></member>
     <member refid="group__i2cdev_1ga22856483acc1f539d29e07876fc0418a" kind="function"><name>i2c_dev_write</name></member>
-    <member refid="group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc" kind="function"><name>i2c_dev_read_reg</name></member>
-    <member refid="group__i2cdev_1gad9827abf64603201a084148c0de097ec" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7" kind="function"><name>i2c_dev_read_reg</name></member>
+    <member refid="group__i2cdev_1gab72e4e3d7ace047c729b83329c673030" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe" kind="function"><name>i2c_dev_check_present</name></member>
+    <member refid="group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8" kind="function"><name>i2c_dev_probe</name></member>
+    <member refid="group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df" kind="function"><name>i2cdev_done</name></member>
+    <member refid="group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2" kind="function"><name>i2cdev_get_shared_handle</name></member>
   </compound>
   <compound refid="led__matrix_8c" kind="file"><name>led_matrix.c</name>
     <member refid="led__matrix_8c_1a8234490dc1a5707cde70f53fd6e84089" kind="define"><name>LED_MATRIX_SPI_HOST</name></member>
     <member refid="led__matrix_8c_1a18f0bdb21c0606bb7d6bdbe2cbe2ecee" kind="define"><name>LED_MATRIX_SPI_CLOCK_HZ</name></member>
     <member refid="led__matrix_8c_1a5c250981f3c0cd8b54ece9192c279f2a" kind="define"><name>LED_MATRIX_DEFAULT_BRIGHTNESS</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55b" kind="enum"><name>@0</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba7b67b5c9623e4d183e3a7f01b1513924" kind="enumvalue"><name>MAX7219_REG_DIGIT0</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baa717b134c1514f0ce155b72ca432eaec" kind="enumvalue"><name>MAX7219_REG_DECODE_MODE</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55baf0e5baeec01f2c7baa4e88b2601de130" kind="enumvalue"><name>MAX7219_REG_INTENSITY</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba161c773a42510bf3abe4d7c0315d1588" kind="enumvalue"><name>MAX7219_REG_SCAN_LIMIT</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba99023233dda7de011a155f004ba8c469" kind="enumvalue"><name>MAX7219_REG_SHUTDOWN</name></member>
-    <member refid="led__matrix_8c_1a06fc87d81c62e9abb8790b6e5713c55ba982c3b9facbf2deb242bc7139c1450d1" kind="enumvalue"><name>MAX7219_REG_DISPLAY_TEST</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5" kind="enum"><name>@2</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a7b67b5c9623e4d183e3a7f01b1513924" kind="enumvalue"><name>MAX7219_REG_DIGIT0</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5aa717b134c1514f0ce155b72ca432eaec" kind="enumvalue"><name>MAX7219_REG_DECODE_MODE</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5af0e5baeec01f2c7baa4e88b2601de130" kind="enumvalue"><name>MAX7219_REG_INTENSITY</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a161c773a42510bf3abe4d7c0315d1588" kind="enumvalue"><name>MAX7219_REG_SCAN_LIMIT</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a99023233dda7de011a155f004ba8c469" kind="enumvalue"><name>MAX7219_REG_SHUTDOWN</name></member>
+    <member refid="led__matrix_8c_1a99fb83031ce9923c84392b4e92f956b5a982c3b9facbf2deb242bc7139c1450d1" kind="enumvalue"><name>MAX7219_REG_DISPLAY_TEST</name></member>
     <member refid="led__matrix_8c_1a5a85b9c772bbeb480b209a3e6ea92b4c" kind="variable"><name>TAG</name></member>
     <member refid="led__matrix_8c_1a110f96d7cea46269483108c841243919" kind="function"><name>logical_to_board_rows</name></member>
     <member refid="led__matrix_8c_1aa4bc96b2d31a4eb96dafd56bd9f15d0b" kind="function"><name>check_initialized</name></member>
@@ -605,18 +642,30 @@
     <member refid="utils_8c_1a5dd929afde45581ef0588e30db9650f8" kind="function"><name>map</name></member>
   </compound>
   <compound refid="group__i2cdev" kind="group"><name>i2cdev</name>
-    <member refid="group__i2cdev_1gafc659d089f5608a17e8650e59a7e26fc" kind="variable"><name>mutex</name></member>
-    <member refid="group__i2cdev_1ga8a96ea2cf13f4b50a9f5d5e17f40e01b" kind="function"><name>i2cdev_init</name></member>
-    <member refid="group__i2cdev_1ga320d9f51aab144397f75448801aa85e4" kind="function"><name>i2cdev_done</name></member>
+    <member refid="group__i2cdev_1ga4ce8352d119fb1c8a4f6e61d7a1f94ad" kind="enum"><name>i2c_dev_type_t</name></member>
+    <member refid="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada6d72ed6999ed0666c9119118f4febce2" kind="enumvalue"><name>I2C_DEV_WRITE</name></member>
+    <member refid="group__i2cdev_1gga4ce8352d119fb1c8a4f6e61d7a1f94ada4fb6aad7884796673e5769379da58a63" kind="enumvalue"><name>I2C_DEV_READ</name></member>
+    <member refid="group__i2cdev_1ga3181d14f945e29f74505173a2c51fd89" kind="function"><name>i2cdev_init</name></member>
+    <member refid="group__i2cdev_1ga4a09a4080ac97adfb502be6cbcf885df" kind="function"><name>i2cdev_done</name></member>
     <member refid="group__i2cdev_1ga1c3a8d47ff8f1c985d6e1d98d668eb3d" kind="function"><name>i2c_dev_create_mutex</name></member>
     <member refid="group__i2cdev_1ga1e9101fef8e50349d63157e0e01ced0f" kind="function"><name>i2c_dev_delete_mutex</name></member>
     <member refid="group__i2cdev_1gab0a314a2a3c6a8c7f9e59cf3b69466da" kind="function"><name>i2c_dev_take_mutex</name></member>
     <member refid="group__i2cdev_1ga51961c290ebed5993c50e30009c40e75" kind="function"><name>i2c_dev_give_mutex</name></member>
+    <member refid="group__i2cdev_1gae6ac849f7f95fa018bb28a7422cf02fe" kind="function"><name>i2c_dev_check_present</name></member>
+    <member refid="group__i2cdev_1gafd6bbe89f50ff620c1081d3617b469f8" kind="function"><name>i2c_dev_probe</name></member>
     <member refid="group__i2cdev_1ga9785ee992dab84bea0d7be83bb6e17fc" kind="function"><name>i2c_dev_read</name></member>
     <member refid="group__i2cdev_1ga22856483acc1f539d29e07876fc0418a" kind="function"><name>i2c_dev_write</name></member>
-    <member refid="group__i2cdev_1gae8b4a6110cdc2d2e47b2214285ce59fc" kind="function"><name>i2c_dev_read_reg</name></member>
-    <member refid="group__i2cdev_1gad9827abf64603201a084148c0de097ec" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gafb96217b00dcc3d0314808305e8192e7" kind="function"><name>i2c_dev_read_reg</name></member>
+    <member refid="group__i2cdev_1gab72e4e3d7ace047c729b83329c673030" kind="function"><name>i2c_dev_write_reg</name></member>
+    <member refid="group__i2cdev_1gab6cae1a14b2a6dfbd385e13da51957d2" kind="function"><name>i2cdev_get_shared_handle</name></member>
     <member refid="group__i2cdev_1gae91711762e6cea5ce9f67a93b3dd3e59" kind="define"><name>I2CDEV_MAX_STRETCH_TIME</name></member>
+    <member refid="group__i2cdev_1ga8fd3093ff0259fa92d5addd7655b9b28" kind="define"><name>CONFIG_I2CDEV_TIMEOUT</name></member>
+    <member refid="group__i2cdev_1ga5b9fb6be804c27f19d312fc6afa25f9b" kind="define"><name>CONFIG_I2CDEV_NOLOCK</name></member>
+    <member refid="group__i2cdev_1ga2abd2501d73035d739e0aabd2e5febee" kind="define"><name>CONFIG_I2CDEV_MAX_DEVICES_PER_PORT</name></member>
+    <member refid="group__i2cdev_1ga73f729075b4e8582cf8dd9bc1b75f056" kind="define"><name>CONFIG_I2CDEV_DEFAULT_SDA_PIN</name></member>
+    <member refid="group__i2cdev_1gafb559472ff3a734a8d4baaaff305f91a" kind="define"><name>CONFIG_I2CDEV_DEFAULT_SCL_PIN</name></member>
+    <member refid="group__i2cdev_1ga7b29a745c20872ac8ec4f6c12522a1f4" kind="define"><name>CONFIG_FREERTOS_HZ</name></member>
+    <member refid="group__i2cdev_1gafad1dfc6d0a194c1e84906db33deb806" kind="define"><name>CONFIG_LOG_MAXIMUM_LEVEL</name></member>
     <member refid="group__i2cdev_1ga097ee23eb474674923704d81d376e646" kind="define"><name>I2C_DEV_TAKE_MUTEX</name></member>
     <member refid="group__i2cdev_1ga9d3fa5a5f0df1ad3e45350da5d647a22" kind="define"><name>I2C_DEV_GIVE_MUTEX</name></member>
     <member refid="group__i2cdev_1gaeb71e2a5bb188971fa26aa14da35fad7" kind="define"><name>I2C_DEV_CHECK</name></member>

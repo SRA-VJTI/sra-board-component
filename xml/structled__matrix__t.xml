@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="49" column="13" bodyfile="include/led_matrix.h" bodystart="49" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="51" column="13" bodyfile="include/led_matrix.h" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" prot="public" static="no" mutable="no">
         <type>uint8_t</type>
@@ -28,7 +28,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="50" column="13" bodyfile="include/led_matrix.h" bodystart="50" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="52" column="13" bodyfile="include/led_matrix.h" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structled__matrix__t_1a27d3744aa480cba16f784507e139c5d6" prot="public" static="no" mutable="no">
         <type>spi_device_handle_t</type>
@@ -41,7 +41,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="51" column="25" bodyfile="include/led_matrix.h" bodystart="51" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="53" column="25" bodyfile="include/led_matrix.h" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structled__matrix__t_1a21416dc77edd557210b8fdd6a5d1c08b" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -54,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/led_matrix.h" line="52" column="10" bodyfile="include/led_matrix.h" bodystart="52" bodyend="-1"/>
+        <location file="include/led_matrix.h" line="54" column="10" bodyfile="include/led_matrix.h" bodystart="54" bodyend="-1"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
@@ -63,7 +63,7 @@
     <detaileddescription>
 <para>The framebuffer uses logical bitmap orientation: rows are ordered top to bottom, and in each row bit 7 is the leftmost pixel while bit 0 is the rightmost. On the SRA board, MAX7219 digit registers 0..7 address columns from left to right, with bit 7 at the top and bit 0 at the bottom. <ref refid="led__matrix_8h_1a6f4ad0f5d0ec643436837b2d93bdc7ad" kindref="member">led_matrix_show()</ref> transposes the framebuffer rows into these columns, so callers should not transpose bitmaps before drawing them. </para>
     </detaileddescription>
-    <location file="include/led_matrix.h" line="48" column="1" bodyfile="include/led_matrix.h" bodystart="48" bodyend="53"/>
+    <location file="include/led_matrix.h" line="50" column="1" bodyfile="include/led_matrix.h" bodystart="50" bodyend="55"/>
     <listofallmembers>
       <member refid="structled__matrix__t_1abc49071310f80dd42b085c8da9b4ea50" prot="public" virt="non-virtual"><scope>led_matrix_t</scope><name>configured_brightness</name></member>
       <member refid="structled__matrix__t_1ac15d548e6f2765079625aef9cad8c22d" prot="public" virt="non-virtual"><scope>led_matrix_t</scope><name>framebuffer</name></member>

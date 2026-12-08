@@ -73,51 +73,58 @@ $(function() {
   <div class="headertitle"><div class="title">i2cdev.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;string.h&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="i2cdev_8h_source.html">i2cdev.h</a>&quot;</code><br />
+<code>#include &lt;driver/i2c_master.h&gt;</code><br />
+<code>#include &lt;esp_log.h&gt;</code><br />
 <code>#include &lt;freertos/FreeRTOS.h&gt;</code><br />
 <code>#include &lt;freertos/task.h&gt;</code><br />
-<code>#include &lt;esp_log.h&gt;</code><br />
-<code>#include &quot;<a class="el" href="i2cdev_8h_source.html">i2cdev.h</a>&quot;</code><br />
+<code>#include &lt;inttypes.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for i2cdev.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="i2cdev_8c__incl.png" border="0" usemap="#asrc_2i2cdev_8c" alt=""/></div>
 <map name="asrc_2i2cdev_8c" id="asrc_2i2cdev_8c">
-<area shape="rect" title=" " alt="" coords="151,5,243,32"/>
-<area shape="rect" title=" " alt="" coords="5,80,69,107"/>
-<area shape="rect" title=" " alt="" coords="86,229,229,256"/>
-<area shape="rect" title=" " alt="" coords="145,80,250,107"/>
-<area shape="rect" title=" " alt="" coords="273,80,351,107"/>
-<area shape="rect" href="i2cdev_8h.html" title=" " alt="" coords="375,80,446,107"/>
-<area shape="rect" title=" " alt="" coords="195,155,280,181"/>
-<area shape="rect" title=" " alt="" coords="304,155,427,181"/>
-<area shape="rect" title=" " alt="" coords="451,155,525,181"/>
-<area shape="rect" href="esp__idf__lib__helpers_8h.html" title=" " alt="" coords="549,155,691,181"/>
-<area shape="rect" title=" " alt="" coords="716,155,815,181"/>
-<area shape="rect" title=" " alt="" coords="559,229,681,256"/>
+<area shape="rect" title=" " alt="" coords="954,5,1046,32"/>
+<area shape="rect" href="i2cdev_8h.html" title=" " alt="" coords="495,80,566,107"/>
+<area shape="rect" title=" " alt="" coords="645,229,787,256"/>
+<area shape="rect" title=" " alt="" coords="754,155,886,181"/>
+<area shape="rect" title=" " alt="" coords="961,80,1039,107"/>
+<area shape="rect" title=" " alt="" coords="1062,80,1167,107"/>
+<area shape="rect" title=" " alt="" coords="1191,80,1268,107"/>
+<area shape="rect" title=" " alt="" coords="1292,80,1356,107"/>
+<area shape="rect" title=" " alt="" coords="604,155,679,181"/>
+<area shape="rect" href="esp__idf__lib__helpers_8h.html" title=" " alt="" coords="50,155,193,181"/>
+<area shape="rect" title=" " alt="" coords="5,229,128,256"/>
+<area shape="rect" title=" " alt="" coords="217,155,340,181"/>
+<area shape="rect" title=" " alt="" coords="365,155,457,181"/>
+<area shape="rect" title=" " alt="" coords="481,155,580,181"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a423c4afe004688f73eebf7426cbfb9eb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a423c4afe004688f73eebf7426cbfb9eb">SEMAPHORE_TAKE</a>(port)</td></tr>
-<tr class="separator:a423c4afe004688f73eebf7426cbfb9eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28a94ff9b7ccdbfec8e18e66ba103c16"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a28a94ff9b7ccdbfec8e18e66ba103c16">SEMAPHORE_GIVE</a>(port)</td></tr>
-<tr class="separator:a28a94ff9b7ccdbfec8e18e66ba103c16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99ad7e736c5c3f82391eb4c772f359b3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a99ad7e736c5c3f82391eb4c772f359b3">I2C_ADDR_BIT_LEN_10</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:a99ad7e736c5c3f82391eb4c772f359b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae38f4aed31c0babd5a79695ac22e76e2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#ae38f4aed31c0babd5a79695ac22e76e2">I2C_DEFAULT_FREQ_HZ</a>&#160;&#160;&#160;400000</td></tr>
+<tr class="separator:ae38f4aed31c0babd5a79695ac22e76e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49b77ffeb4c9adc2d7f2b0902fed743e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a49b77ffeb4c9adc2d7f2b0902fed743e">I2C_MAX_RETRIES</a>&#160;&#160;&#160;3</td></tr>
+<tr class="separator:a49b77ffeb4c9adc2d7f2b0902fed743e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12157abd16b09ebaafb1d00646e25f01"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a12157abd16b09ebaafb1d00646e25f01">I2C_RETRY_BASE_DELAY_MS</a>&#160;&#160;&#160;20</td></tr>
+<tr class="separator:a12157abd16b09ebaafb1d00646e25f01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31817066d79dfd46a35241ae6a164e33"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="i2cdev_8c.html#a31817066d79dfd46a35241ae6a164e33">I2CDEV_MAX_STACK_ALLOC_SIZE</a>&#160;&#160;&#160;32</td></tr>
+<tr class="separator:a31817066d79dfd46a35241ae6a164e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga8a96ea2cf13f4b50a9f5d5e17f40e01b"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga8a96ea2cf13f4b50a9f5d5e17f40e01b">i2cdev_init</a> ()</td></tr>
-<tr class="memdesc:ga8a96ea2cf13f4b50a9f5d5e17f40e01b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Init library.  <a href="group__i2cdev.html#ga8a96ea2cf13f4b50a9f5d5e17f40e01b">More...</a><br /></td></tr>
-<tr class="separator:ga8a96ea2cf13f4b50a9f5d5e17f40e01b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga320d9f51aab144397f75448801aa85e4"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga320d9f51aab144397f75448801aa85e4">i2cdev_done</a> ()</td></tr>
-<tr class="memdesc:ga320d9f51aab144397f75448801aa85e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finish work with library.  <a href="group__i2cdev.html#ga320d9f51aab144397f75448801aa85e4">More...</a><br /></td></tr>
-<tr class="separator:ga320d9f51aab144397f75448801aa85e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3181d14f945e29f74505173a2c51fd89"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga3181d14f945e29f74505173a2c51fd89">i2cdev_init</a> (void)</td></tr>
+<tr class="memdesc:ga3181d14f945e29f74505173a2c51fd89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize I2C subsystem (port mutexes and internal states)  <a href="group__i2cdev.html#ga3181d14f945e29f74505173a2c51fd89">More...</a><br /></td></tr>
+<tr class="separator:ga3181d14f945e29f74505173a2c51fd89"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga1c3a8d47ff8f1c985d6e1d98d668eb3d"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d">i2c_dev_create_mutex</a> (<a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev)</td></tr>
-<tr class="memdesc:ga1c3a8d47ff8f1c985d6e1d98d668eb3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create mutex for device descriptor.  <a href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d">More...</a><br /></td></tr>
+<tr class="memdesc:ga1c3a8d47ff8f1c985d6e1d98d668eb3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create mutex for device descriptor and register device.  <a href="group__i2cdev.html#ga1c3a8d47ff8f1c985d6e1d98d668eb3d">More...</a><br /></td></tr>
 <tr class="separator:ga1c3a8d47ff8f1c985d6e1d98d668eb3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga1e9101fef8e50349d63157e0e01ced0f"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga1e9101fef8e50349d63157e0e01ced0f">i2c_dev_delete_mutex</a> (<a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev)</td></tr>
-<tr class="memdesc:ga1e9101fef8e50349d63157e0e01ced0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete mutex for device descriptor.  <a href="group__i2cdev.html#ga1e9101fef8e50349d63157e0e01ced0f">More...</a><br /></td></tr>
+<tr class="memdesc:ga1e9101fef8e50349d63157e0e01ced0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete mutex for device descriptor and perform device cleanup.  <a href="group__i2cdev.html#ga1e9101fef8e50349d63157e0e01ced0f">More...</a><br /></td></tr>
 <tr class="separator:ga1e9101fef8e50349d63157e0e01ced0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gab0a314a2a3c6a8c7f9e59cf3b69466da"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gab0a314a2a3c6a8c7f9e59cf3b69466da">i2c_dev_take_mutex</a> (<a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev)</td></tr>
 <tr class="memdesc:gab0a314a2a3c6a8c7f9e59cf3b69466da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take device mutex.  <a href="group__i2cdev.html#gab0a314a2a3c6a8c7f9e59cf3b69466da">More...</a><br /></td></tr>
@@ -126,72 +133,103 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga51961c290ebed5993c50e30009c40e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Give device mutex.  <a href="group__i2cdev.html#ga51961c290ebed5993c50e30009c40e75">More...</a><br /></td></tr>
 <tr class="separator:ga51961c290ebed5993c50e30009c40e75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9785ee992dab84bea0d7be83bb6e17fc"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga9785ee992dab84bea0d7be83bb6e17fc">i2c_dev_read</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, const void *out_data, size_t out_size, void *in_data, size_t in_size)</td></tr>
-<tr class="memdesc:ga9785ee992dab84bea0d7be83bb6e17fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read from slave device.  <a href="group__i2cdev.html#ga9785ee992dab84bea0d7be83bb6e17fc">More...</a><br /></td></tr>
+<tr class="memdesc:ga9785ee992dab84bea0d7be83bb6e17fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read from device.  <a href="group__i2cdev.html#ga9785ee992dab84bea0d7be83bb6e17fc">More...</a><br /></td></tr>
 <tr class="separator:ga9785ee992dab84bea0d7be83bb6e17fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga22856483acc1f539d29e07876fc0418a"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga22856483acc1f539d29e07876fc0418a">i2c_dev_write</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, const void *out_reg, size_t out_reg_size, const void *out_data, size_t out_size)</td></tr>
-<tr class="memdesc:ga22856483acc1f539d29e07876fc0418a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write to slave device.  <a href="group__i2cdev.html#ga22856483acc1f539d29e07876fc0418a">More...</a><br /></td></tr>
+<tr class="memdesc:ga22856483acc1f539d29e07876fc0418a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write to device.  <a href="group__i2cdev.html#ga22856483acc1f539d29e07876fc0418a">More...</a><br /></td></tr>
 <tr class="separator:ga22856483acc1f539d29e07876fc0418a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae8b4a6110cdc2d2e47b2214285ce59fc"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gae8b4a6110cdc2d2e47b2214285ce59fc">i2c_dev_read_reg</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, uint8_t reg, void *in_data, size_t in_size)</td></tr>
-<tr class="memdesc:gae8b4a6110cdc2d2e47b2214285ce59fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read from register with an 8-bit address.  <a href="group__i2cdev.html#gae8b4a6110cdc2d2e47b2214285ce59fc">More...</a><br /></td></tr>
-<tr class="separator:gae8b4a6110cdc2d2e47b2214285ce59fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad9827abf64603201a084148c0de097ec"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gad9827abf64603201a084148c0de097ec">i2c_dev_write_reg</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, uint8_t reg, const void *out_data, size_t out_size)</td></tr>
-<tr class="memdesc:gad9827abf64603201a084148c0de097ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write to register with an 8-bit address.  <a href="group__i2cdev.html#gad9827abf64603201a084148c0de097ec">More...</a><br /></td></tr>
-<tr class="separator:gad9827abf64603201a084148c0de097ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb96217b00dcc3d0314808305e8192e7"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gafb96217b00dcc3d0314808305e8192e7">i2c_dev_read_reg</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, uint8_t reg, void *data, size_t size)</td></tr>
+<tr class="memdesc:gafb96217b00dcc3d0314808305e8192e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read from device register (8-bit register address)  <a href="group__i2cdev.html#gafb96217b00dcc3d0314808305e8192e7">More...</a><br /></td></tr>
+<tr class="separator:gafb96217b00dcc3d0314808305e8192e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab72e4e3d7ace047c729b83329c673030"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gab72e4e3d7ace047c729b83329c673030">i2c_dev_write_reg</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, uint8_t reg, const void *data, size_t size)</td></tr>
+<tr class="memdesc:gab72e4e3d7ace047c729b83329c673030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write to device register (8-bit register address)  <a href="group__i2cdev.html#gab72e4e3d7ace047c729b83329c673030">More...</a><br /></td></tr>
+<tr class="separator:gab72e4e3d7ace047c729b83329c673030"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae6ac849f7f95fa018bb28a7422cf02fe"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gae6ac849f7f95fa018bb28a7422cf02fe">i2c_dev_check_present</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev_const)</td></tr>
+<tr class="memdesc:gae6ac849f7f95fa018bb28a7422cf02fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the availability of a device on the I2C bus (New Driver) - legacy's i2c_dev_probe function equivalent.  <a href="group__i2cdev.html#gae6ac849f7f95fa018bb28a7422cf02fe">More...</a><br /></td></tr>
+<tr class="separator:gae6ac849f7f95fa018bb28a7422cf02fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafd6bbe89f50ff620c1081d3617b469f8"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gafd6bbe89f50ff620c1081d3617b469f8">i2c_dev_probe</a> (const <a class="el" href="structi2c__dev__t.html">i2c_dev_t</a> *dev, <a class="el" href="group__i2cdev.html#ga4ce8352d119fb1c8a4f6e61d7a1f94ad">i2c_dev_type_t</a> operation_type)</td></tr>
+<tr class="memdesc:gafd6bbe89f50ff620c1081d3617b469f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the availability of a device on the I2C bus (Legacy Driver).  <a href="group__i2cdev.html#gafd6bbe89f50ff620c1081d3617b469f8">More...</a><br /></td></tr>
+<tr class="separator:gafd6bbe89f50ff620c1081d3617b469f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a09a4080ac97adfb502be6cbcf885df"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#ga4a09a4080ac97adfb502be6cbcf885df">i2cdev_done</a> (void)</td></tr>
+<tr class="memdesc:ga4a09a4080ac97adfb502be6cbcf885df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release I2C subsystem (deletes all devices, buses, and mutexes)  <a href="group__i2cdev.html#ga4a09a4080ac97adfb502be6cbcf885df">More...</a><br /></td></tr>
+<tr class="separator:ga4a09a4080ac97adfb502be6cbcf885df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab6cae1a14b2a6dfbd385e13da51957d2"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__i2cdev.html#gab6cae1a14b2a6dfbd385e13da51957d2">i2cdev_get_shared_handle</a> (i2c_port_t port, void **bus_handle)</td></tr>
+<tr class="memdesc:gab6cae1a14b2a6dfbd385e13da51957d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get shared I2C bus handle for external ESP-IDF components.  <a href="group__i2cdev.html#gab6cae1a14b2a6dfbd385e13da51957d2">More...</a><br /></td></tr>
+<tr class="separator:gab6cae1a14b2a6dfbd385e13da51957d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >ESP-IDF I2C master thread-safe functions for communication with I2C slave</p>
-<p >Copyright (c) 2018 Ruslan V. Uss <a href="#" onclick="location.href='mai'+'lto:'+'unc'+'le'+'rus'+'@g'+'mai'+'l.'+'com'; return false;">uncle<span style="display: none;">.nosp@m.</span>rus@<span style="display: none;">.nosp@m.</span>gmail<span style="display: none;">.nosp@m.</span>.com</a></p>
+<p >Copyright (C) 2018 Ruslan V. Uss <a href="#" onclick="location.href='mai'+'lto:'+'unc'+'le'+'rus'+'@g'+'mai'+'l.'+'com'; return false;">uncle<span style="display: none;">.nosp@m.</span>rus@<span style="display: none;">.nosp@m.</span>gmail<span style="display: none;">.nosp@m.</span>.com</a> Updated 2025 by quinkq to use newer ESP-IDF I2C master driver API</p>
 <p >MIT Licensed as described in the file LICENSE </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a28a94ff9b7ccdbfec8e18e66ba103c16" name="a28a94ff9b7ccdbfec8e18e66ba103c16"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28a94ff9b7ccdbfec8e18e66ba103c16">&#9670;&nbsp;</a></span>SEMAPHORE_GIVE</h2>
+<a id="a99ad7e736c5c3f82391eb4c772f359b3" name="a99ad7e736c5c3f82391eb4c772f359b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99ad7e736c5c3f82391eb4c772f359b3">&#9670;&nbsp;</a></span>I2C_ADDR_BIT_LEN_10</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SEMAPHORE_GIVE</td>
-          <td>(</td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname">port</td><td>)</td>
-          <td></td>
+          <td class="memname">#define I2C_ADDR_BIT_LEN_10&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">        <span class="keywordflow">do</span> { \</div>
-<div class="line">        if (!xSemaphoreGive(states[port].lock)) \</div>
-<div class="line">        { \</div>
-<div class="line">            ESP_LOGE(<a class="code hl_define" href="lvgl__helpers_8c.html#afc3d101f633a076cc1ca84b85b6224b2">TAG</a>, <span class="stringliteral">&quot;Could not give port mutex %d&quot;</span>, port); \</div>
-<div class="line">            return ESP_FAIL; \</div>
-<div class="line">        } \</div>
-<div class="line">        } <span class="keywordflow">while</span> (0)</div>
-<div class="ttc" id="alvgl__helpers_8c_html_afc3d101f633a076cc1ca84b85b6224b2"><div class="ttname"><a href="lvgl__helpers_8c.html#afc3d101f633a076cc1ca84b85b6224b2">TAG</a></div><div class="ttdeci">#define TAG</div><div class="ttdef"><b>Definition:</b> lvgl_helpers.c:21</div></div>
-</div><!-- fragment -->
+
 </div>
 </div>
-<a id="a423c4afe004688f73eebf7426cbfb9eb" name="a423c4afe004688f73eebf7426cbfb9eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a423c4afe004688f73eebf7426cbfb9eb">&#9670;&nbsp;</a></span>SEMAPHORE_TAKE</h2>
+<a id="ae38f4aed31c0babd5a79695ac22e76e2" name="ae38f4aed31c0babd5a79695ac22e76e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae38f4aed31c0babd5a79695ac22e76e2">&#9670;&nbsp;</a></span>I2C_DEFAULT_FREQ_HZ</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SEMAPHORE_TAKE</td>
-          <td>(</td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname">port</td><td>)</td>
-          <td></td>
+          <td class="memname">#define I2C_DEFAULT_FREQ_HZ&#160;&#160;&#160;400000</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">        <span class="keywordflow">do</span> { \</div>
-<div class="line">        if (!xSemaphoreTake(states[port].lock, pdMS_TO_TICKS(CONFIG_I2CDEV_TIMEOUT))) \</div>
-<div class="line">        { \</div>
-<div class="line">            ESP_LOGE(<a class="code hl_define" href="lvgl__helpers_8c.html#afc3d101f633a076cc1ca84b85b6224b2">TAG</a>, <span class="stringliteral">&quot;Could not take port mutex %d&quot;</span>, port); \</div>
-<div class="line">            return ESP_ERR_TIMEOUT; \</div>
-<div class="line">        } \</div>
-<div class="line">        } <span class="keywordflow">while</span> (0)</div>
-</div><!-- fragment -->
+
+</div>
+</div>
+<a id="a49b77ffeb4c9adc2d7f2b0902fed743e" name="a49b77ffeb4c9adc2d7f2b0902fed743e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49b77ffeb4c9adc2d7f2b0902fed743e">&#9670;&nbsp;</a></span>I2C_MAX_RETRIES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_MAX_RETRIES&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a12157abd16b09ebaafb1d00646e25f01" name="a12157abd16b09ebaafb1d00646e25f01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12157abd16b09ebaafb1d00646e25f01">&#9670;&nbsp;</a></span>I2C_RETRY_BASE_DELAY_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_RETRY_BASE_DELAY_MS&#160;&#160;&#160;20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a31817066d79dfd46a35241ae6a164e33" name="a31817066d79dfd46a35241ae6a164e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31817066d79dfd46a35241ae6a164e33">&#9670;&nbsp;</a></span>I2CDEV_MAX_STACK_ALLOC_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2CDEV_MAX_STACK_ALLOC_SIZE&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 </div>
 </div>
 </div><!-- contents -->

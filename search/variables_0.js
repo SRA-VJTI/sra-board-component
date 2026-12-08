@@ -8,6 +8,7 @@ var searchData=
   ['adc1_5fcali_5fhandle_5',['adc1_cali_handle',['../structadc__obj__t.html#a6b2a6462d600be95f428bb4db4292be9',1,'adc_obj_t']]],
   ['adc1_5fhandle_6',['adc1_handle',['../structadc__obj__t.html#a66668c57bedb2a45a3e4e454a2a9fbd2',1,'adc_obj_t']]],
   ['adc_5freading_7',['adc_reading',['../unionline__sensor__array.html#adc5d41a5820d2fe86445854659bcd4f9',1,'line_sensor_array']]],
-  ['addr_8',['addr',['../structi2c__dev__t.html#a84ad7180602cb8e36b38c29e5b1c86c6',1,'i2c_dev_t']]],
-  ['angle_9',['angle',['../structservo__config.html#a0404b532c9903812101610fb245540e8',1,'servo_config']]]
+  ['addr_8',['addr',['../structi2c__dev__t.html#af44d3dbfa7d290bf0367e16849e3f2b0',1,'i2c_dev_t']]],
+  ['addr_5fbit_5flen_9',['addr_bit_len',['../structi2c__dev__t.html#a8385e4af92ae0956c03ed0a325a743f2',1,'i2c_dev_t']]],
+  ['angle_10',['angle',['../structservo__config.html#a0404b532c9903812101610fb245540e8',1,'servo_config']]]
 ];
